@@ -1,0 +1,18 @@
+identity:
+  author: ChatX
+  name: webscraper
+  label:
+    en_US: WebScraper
+    zh_Hans: 网页抓取
+    pt_BR: WebScraper
+    vi_VN: Thu thập Web
+  description:
+    en_US: Web Scraper tool kit is used to scrape web content.
+    zh_Hans: 一个用于抓取网页的工具。
+    pt_BR: Web Scraper tool kit is used to scrape web content.
+    vi_VN: Bộ công cụ thu thập nội dung từ trang web.
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - productivity
+credentials_for_provider:

@@ -1,0 +1,68 @@
+identity:
+  name: exchange_rate
+  author: Oriagent
+  label:
+    en_US: Get Exchange Rate
+    zh_Hans: 获取汇率
+    vi_VN: Lấy tỷ giá hối đoái
+    ru_RU: Получить курс валют
+description:
+  human:
+    en_US: Get the current exchange rate between currencies (Fiat & Crypto).
+    zh_Hans: 获取一种货币（法定货币或加密货币）目前汇率。
+    vi_VN: Lấy tỷ giá hối đoái hiện tại giữa các loại tiền tệ (Fiat & Crypto).
+    ru_RU: Получить текущий обменный курс между валютами (фиат и крипто).
+  llm: A general-purpose currency converter tool. Use this to convert amounts between any two currencies, including Fiat (USD, VND, EUR, JPY, RUB, INR, etc.) and Cryptocurrency (USDT, BTC, ETH, BNB, SOL, DOT, LTC, etc.). You must provide the source currency code, target currency code, and optional amount. Returns the calculated conversion and the effective exchange rate.
+parameters:
+  - name: from_currency
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: From Currency
+      zh_Hans: 源货币
+      vi_VN: Từ loại tiền
+      ru_RU: Из валюты
+    human_description:
+      en_US: "Source currency code (e.g. USD, RUB, VND, USDT)"
+      zh_Hans: "源货币代码（例如 USD, RUB, VND, USDT）"
+      vi_VN: "Mã tiền tệ nguồn (ví dụ: USD, RUB, VND, USDT)"
+      ru_RU: "Код исходной валюты (например: USD, RUB, VND, USDT)"
+  - name: to_currency
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: To Currency
+      zh_Hans: 目标货币
+      vi_VN: Đến loại tiền
+      ru_RU: В валюту
+    human_description:
+      en_US: "Target currency code (e.g. VND, USD, EUR)"
+      zh_Hans: "目标货币代码（例如 VND, USD, EUR）"
+      vi_VN: "Mã tiền tệ đích (ví dụ: VND, USD, EUR)"
+      ru_RU: "Код целевой валюты (например: VND, USD, EUR)"
+  - name: amount
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Amount
+      zh_Hans: 金额
+      vi_VN: Số lượng
+      ru_RU: Сумма
+    human_description:
+      en_US: Amount to convert (default 1)
+      zh_Hans: 要转换的金额（默认为1）
+      vi_VN: Số lượng cần chuyển đổi (mặc định là 1)
+      ru_RU: Сумма для конвертации (по умолчанию 1)
+  - name: spread
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Spread (%)
+      vi_VN: Chênh lệch (%)
+    human_description:
+      en_US: Percentage spread to add to the result (profit margin)
+      vi_VN: Phần trăm chênh lệch cộng thêm vào kết quả (lợi nhuận)

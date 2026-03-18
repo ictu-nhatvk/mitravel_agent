@@ -1,0 +1,25 @@
+identity:
+  name: get_provinces
+  author: Tuha
+  label:
+    en_US: Get Provinces
+    vi_VN: Lấy danh sách tỉnh/thành phố
+
+description:
+  human:
+    en_US: Retrieves a list of provinces (cities) from Tuha API
+    vi_VN: Lấy danh sách tỉnh/thành phố từ Tuha API
+  llm: Retrieves a list of provinces (cities) from Tuha API.
+
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: Identify which Tuha
+      vi_VN: Xác định tài khoản Tuha cần sử dụng
+    llm_description: API key to identify which Tuha account to interact with
+    form: form

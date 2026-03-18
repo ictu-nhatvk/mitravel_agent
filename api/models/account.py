@@ -1,0 +1,414 @@
+import enum
+import json
+from datetime import datetime, timezone
+
+from flask_login import UserMixin
+
+from extensions.ext_database import db
+from models import StringUUID
+from sqlalchemy.dialects.postgresql import ENUM
+
+
+
+class AccountStatus(str, enum.Enum):
+    PENDING = 'pending'
+    UNINITIALIZED = 'uninitialized'
+    ACTIVE = 'active'
+    BANNED = 'banned'
+    CLOSED = 'closed'
+
+
+class AccountRole(enum.Enum):
+    """
+    System role của account.
+    - SUPER_ADMIN: Quyền cao nhất, quản lý toàn bộ hệ thống
+    - ADMIN: Quản trị viên, quản lý users và workspaces
+    - VIEWER: Chỉ xem màn admin, không thể tạo/sửa
+    - NORMAL: Người dùng thông thường, không truy cập được màn admin
+    """
+    superAdmin = 'superAdmin'
+    admin = 'admin'
+    viewer = 'viewer'
+    normal = 'normal'
+
+    @classmethod
+    def get_level(cls, role) -> int:
+        """Lấy level của role để so sánh quyền hạn"""
+        levels = {
+            cls.superAdmin.value: 3,
+            cls.admin.value: 2,
+            cls.viewer.value: 1,
+            cls.normal.value: 0
+        }
+        if isinstance(role, cls):
+            return levels.get(role.value, 0)
+        return levels.get(role, 0)
+
+    @classmethod
+    def can_access_admin(cls, role) -> bool:
+        """Kiểm tra xem role có thể truy cập màn admin không (viewer trở lên)"""
+        return cls.get_level(role) >= 1
+
+    @classmethod
+    def can_modify(cls, role) -> bool:
+        """Kiểm tra xem role có thể tạo/sửa/xóa không (admin trở lên)"""
+        return cls.get_level(role) >= 2
+
+
+# PostgreSQL ENUM type cho AccountRole
+account_role_enum = ENUM(
+    AccountRole,
+    name='account_role_enum',
+    create_type=True
+)
+
+
+class Account(UserMixin, db.Model):
+    __tablename__ = 'accounts'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='account_pkey'),
+        db.Index('account_email_idx', 'email')
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+    name = db.Column(db.String(255), nullable=False)
+    email = db.Column(db.String(255), nullable=False)
+    password = db.Column(db.String(255), nullable=True)
+    password_salt = db.Column(db.String(255), nullable=True)
+    avatar = db.Column(db.String(255))
+    interface_language = db.Column(db.String(255))
+    interface_theme = db.Column(db.String(255))
+    timezone = db.Column(db.String(255))
+    last_login_at = db.Column(db.DateTime)
+    last_login_ip = db.Column(db.String(255))
+    last_active_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    status = db.Column(db.String(16), nullable=False, server_default=db.text("'active'::character varying"))
+    initialized_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    end_date = db.Column(db.DateTime, nullable=True)
+    phone_number = db.Column(db.String, nullable=True)
+    keycloak_id = db.Column(db.String(255), nullable=True, unique=True)
+    role = db.Column(
+        account_role_enum,
+        nullable=False,
+        server_default=AccountRole.normal.value
+    )
+    
+    @property
+    def is_password_set(self):
+        return self.password is not None
+
+    @property
+    def current_tenant(self):
+        return self._current_tenant
+
+    @current_tenant.setter
+    def current_tenant(self, value):
+        tenant = value
+        ta = TenantAccountJoin.query.filter_by(tenant_id=tenant.id, account_id=self.id).first()
+        if ta:
+            tenant.current_role = ta.role
+        else:
+            tenant = None
+        self._current_tenant = tenant
+
+    @property
+    def current_tenant_id(self):
+        return self._current_tenant.id
+
+    @current_tenant_id.setter
+    def current_tenant_id(self, value):
+        try:
+            tenant_account_join = db.session.query(Tenant, TenantAccountJoin) \
+                .filter(Tenant.id == value) \
+                .filter(TenantAccountJoin.tenant_id == Tenant.id) \
+                .filter(TenantAccountJoin.account_id == self.id) \
+                .one_or_none()
+
+            if tenant_account_join:
+                tenant, ta = tenant_account_join
+                tenant.current_role = ta.role
+            else:
+                tenant = None
+        except:
+            tenant = None
+
+        self._current_tenant = tenant
+
+    def get_status(self) -> AccountStatus:
+        status_str = self.status
+        return AccountStatus(status_str)
+
+    @classmethod
+    def get_by_openid(cls, provider: str, open_id: str) -> db.Model:
+        account_integrate = db.session.query(AccountIntegrate). \
+            filter(AccountIntegrate.provider == provider, AccountIntegrate.open_id == open_id). \
+            one_or_none()
+        if account_integrate:
+            return db.session.query(Account). \
+                filter(Account.id == account_integrate.account_id). \
+                one_or_none()
+        return None
+
+    def get_integrates(self) -> list[db.Model]:
+        ai = db.Model
+        return db.session.query(ai).filter(
+            ai.account_id == self.id
+        ).all()
+
+    # check current_user.current_tenant.current_role in ['admin', 'owner']
+    @property
+    def is_admin_or_owner(self):
+        return TenantAccountRole.is_privileged_role(self._current_tenant.current_role)
+
+    @property
+    def is_editor(self):
+        return TenantAccountRole.is_editing_role(self._current_tenant.current_role)
+
+class TenantStatus(str, enum.Enum):
+    NORMAL = 'normal'
+    ARCHIVE = 'archive'
+
+
+class TenantAccountRole(str, enum.Enum):
+    OWNER = 'owner'
+    ADMIN = 'admin'
+    EDITOR = 'editor'
+    NORMAL = 'normal'
+
+    @staticmethod
+    def is_valid_role(role: str) -> bool:
+        return role and role in {TenantAccountRole.OWNER, TenantAccountRole.ADMIN, TenantAccountRole.EDITOR, TenantAccountRole.NORMAL}
+
+    @staticmethod
+    def is_privileged_role(role: str) -> bool:
+        return role and role in {TenantAccountRole.OWNER, TenantAccountRole.ADMIN}
+    
+    @staticmethod
+    def is_non_owner_role(role: str) -> bool:
+        return role and role in {TenantAccountRole.ADMIN, TenantAccountRole.EDITOR, TenantAccountRole.NORMAL}
+    
+    @staticmethod
+    def is_editing_role(role: str) -> bool:
+        return role and role in {TenantAccountRole.OWNER, TenantAccountRole.ADMIN, TenantAccountRole.EDITOR}
+
+
+class Tenant(db.Model):
+    __tablename__ = 'tenants'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='tenant_pkey'),
+        db.Index('tenant_plan_idx', 'plan_id'),
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+    name = db.Column(db.String(255), nullable=False)
+    encrypt_public_key = db.Column(db.Text)
+    plan = db.Column(db.String(255), nullable=False, server_default=db.text("'basic'::character varying"))
+    plan_id = db.Column(StringUUID, nullable=True)
+    status = db.Column(db.String(255), nullable=False, server_default=db.text("'normal'::character varying"))
+    custom_config = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+    def get_accounts(self) -> list[db.Model]:
+        Account = db.Model
+        return db.session.query(Account).filter(
+            Account.id == TenantAccountJoin.account_id,
+            TenantAccountJoin.tenant_id == self.id
+        ).all()
+
+    @property
+    def custom_config_dict(self) -> dict:
+        return json.loads(self.custom_config) if self.custom_config else {}
+
+    @custom_config_dict.setter
+    def custom_config_dict(self, value: dict):
+        self.custom_config = json.dumps(value)
+    
+    @property
+    def tenant_quota(self) -> 'TenantQuota':
+        return TenantQuota.query.filter_by(tenant_id=self.id).first()
+
+class TenantPlan(db.Model):
+    __tablename__ = 'tenant_plans'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='tenant_plan_pkey'),
+        db.Index(
+            "uq_only_one_default_plan",
+            "is_default",
+            unique=True,
+            postgresql_where=(db.text("is_default = true"))
+        ),
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+
+    name = db.Column(db.String(255), nullable=False)
+    price = db.Column(db.Float, nullable=False)
+    is_active = db.Column(db.Boolean, nullable=False, default=True)
+    is_default = db.Column(db.Boolean, nullable=False, default=False)
+
+    details = db.Column(db.JSON, nullable=False, server_default=db.text("'{}'::jsonb"))  
+
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+    @property
+    def max_messages_per_month(self) -> int:
+        return self.details.get('max_messages_per_month', 100)
+    
+    @property
+    def max_tokens_per_month(self) -> int:
+        return self.details.get('max_tokens_per_month', 1000)
+
+class TenantQuota(db.Model):
+    __tablename__ = 'tenant_quotas'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='tenant_quota_pkey'),
+        db.Index('tenant_quota_tenant_id_idx', 'tenant_id'),
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+    tenant_id = db.Column(StringUUID, nullable=False, unique=True)
+
+    remaining_messages = db.Column(db.Integer, nullable=False, server_default=db.text('200'))
+    remaining_tokens = db.Column(db.Integer, nullable=False, server_default=db.text('200'))
+    
+    plan_details = db.Column(db.JSON, nullable=False, server_default=db.text("'{}'::jsonb"))
+    
+    activation_date = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    expiry_date = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0) + INTERVAL \'30 days\''))
+
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+    @property
+    def is_expired(self) -> bool:
+        expiry = self.expiry_date
+        # Nếu expiry_date là naive, giả sử nó đang là UTC
+        if expiry.tzinfo is None:
+            expiry = expiry.replace(tzinfo=timezone.utc)
+        return datetime.now(timezone.utc) > expiry
+    
+    @property 
+    def remaining_members(self) -> int:
+        current_count = db.session.query(TenantAccountJoin).filter(
+            TenantAccountJoin.tenant_id == self.tenant_id
+        ).count()
+        return max(0, self.plan_details.get('max_members', 0) - current_count)
+    
+    @property
+    def max_apps(self) -> int:
+        return self.plan_details.get('max_apps', 3)
+    
+    @property
+    def max_datasets(self) -> int:
+        return self.plan_details.get('max_datasets', 3)
+    
+    @property
+    def max_documents(self) -> int:
+        return self.plan_details.get('max_documents', 4)
+    
+    @property
+    def max_messages_per_month(self) -> int:
+        return self.plan_details.get('max_messages_per_month', 0)
+    
+    @property
+    def max_tokens_per_month(self) -> int:
+        return self.plan_details.get('max_tokens_per_month', 0)
+
+
+class TenantUsage(db.Model):
+    __tablename__ = 'tenant_usage'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='tenant_usage_pkey'),
+        db.UniqueConstraint('tenant_id', name='tenant_usage_tenant_id_key'),
+        db.Index('tenant_usage_tenant_id_idx', 'tenant_id'),
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+    tenant_id = db.Column(StringUUID, nullable=False)
+    used_message = db.Column(db.Integer, nullable=False, server_default=db.text('0'))
+    used_token = db.Column(db.Integer, nullable=False, server_default=db.text('0'))
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+    @property
+    def tenant(self) -> 'Tenant':
+        return Tenant.query.filter_by(id=self.tenant_id).first()
+
+class TenantAccountJoinRole(enum.Enum):
+    OWNER = 'owner'
+    ADMIN = 'admin'
+    NORMAL = 'normal'
+
+
+class TenantAccountJoin(db.Model):
+    __tablename__ = 'tenant_account_joins'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='tenant_account_join_pkey'),
+        db.Index('tenant_account_join_account_id_idx', 'account_id'),
+        db.Index('tenant_account_join_tenant_id_idx', 'tenant_id'),
+        db.UniqueConstraint('tenant_id', 'account_id', name='unique_tenant_account_join')
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+    tenant_id = db.Column(StringUUID, nullable=False)
+    account_id = db.Column(StringUUID, nullable=False)
+    current = db.Column(db.Boolean, nullable=False, server_default=db.text('false'))
+    role = db.Column(db.String(16), nullable=False, server_default='normal')
+    invited_by = db.Column(StringUUID, nullable=True)
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+
+class AccountIntegrate(db.Model):
+    __tablename__ = 'account_integrates'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='account_integrate_pkey'),
+        db.UniqueConstraint('account_id', 'provider', name='unique_account_provider'),
+        db.UniqueConstraint('provider', 'open_id', name='unique_provider_open_id')
+    )
+
+    id = db.Column(StringUUID, server_default=db.text('uuid_generate_v4()'))
+    account_id = db.Column(StringUUID, nullable=False)
+    provider = db.Column(db.String(16), nullable=False)
+    open_id = db.Column(db.String(255), nullable=False)
+    encrypted_token = db.Column(db.String(255), nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+
+class InvitationCode(db.Model):
+    __tablename__ = 'invitation_codes'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('id', name='invitation_code_pkey'),
+        db.Index('invitation_codes_batch_idx', 'batch'),
+        db.Index('invitation_codes_code_idx', 'code', 'status')
+    )
+
+    id = db.Column(db.Integer, nullable=False)
+    batch = db.Column(db.String(255), nullable=False)
+    code = db.Column(db.String(32), nullable=False)
+    status = db.Column(db.String(16), nullable=False, server_default=db.text("'unused'::character varying"))
+    used_at = db.Column(db.DateTime)
+    used_by_tenant_id = db.Column(StringUUID)
+    used_by_account_id = db.Column(StringUUID)
+    deprecated_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+
+
+class TenantIndustryJoin(db.Model):
+    __tablename__ = 'tenant_industry_join'
+    __table_args__ = (
+        db.PrimaryKeyConstraint('tenant_id', 'industry_id', name='tenant_industry_join_pkey'),
+        db.Index('tenant_industry_join_tenant_id_idx', 'tenant_id'),
+        db.Index('tenant_industry_join_industry_id_idx', 'industry_id'),
+    )
+
+    tenant_id = db.Column(StringUUID, nullable=False, primary_key=True)
+    industry_id = db.Column(StringUUID, nullable=False, primary_key=True)
+    
+    created_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))
+    updated_at = db.Column(db.DateTime, nullable=False, server_default=db.text('CURRENT_TIMESTAMP(0)'))

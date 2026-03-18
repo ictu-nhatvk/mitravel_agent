@@ -1,0 +1,29 @@
+identity:
+  author: ChatX
+  name: getfly
+  label:
+    en_US: Getfly
+    vi_VN: Getfly
+  description:
+    en_US: 'Getfly: CRM software for customer relationship management'
+    vi_VN: 'Getfly: Phần mềm CRM quản lý quan hệ khách hàng'
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - social
+    - productivity
+credentials_for_provider:
+  getfly_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Getfly api-key
+    placeholder:
+      en_US: Enter your getfly api-key
+  company_name:
+    type: secret-input
+    required: true
+    label:
+      en_US: Company name
+    placeholder:
+      en_US: Enter your company name

@@ -1,0 +1,25 @@
+identity:
+  name: get_district_list_id
+  author: ChatX
+  label:
+    en_US: Get district list id
+    vi_VN: Lấy danh sách ID Quận/Huyện
+description:
+  human:
+    en_US: Retrieves a list of district IDs based on Province ID to standardize the address
+    vi_VN: Lấy danh sách mã Quận/Huyện từ ID Tỉnh/Thành để chuẩn hóa địa chỉ cho đơn hàng
+  llm: |
+    Returns a list of district IDs for the shipping address. Used to map the user's text address (District name) to the corresponding ID in the list. This relies on the 'province_id' provided.
+parameters:
+  - name: province_id
+    type: string
+    required: true
+    label:
+      en_US: Province ID
+      vi_VN: ID Tỉnh/Thành
+    human_description:
+      en_US: Province ID retrieved from the get_province_list_id tool
+      vi_VN: Mã ID của Tỉnh/Thành phố (cần lấy từ tool get_province_list_id trước)
+    llm_description: |
+      The province_id derived from the user's provided address (or from get_province_list_id tool), used to fetch the corresponding list of districts.
+    form: llm

@@ -1,0 +1,100 @@
+identity:
+  name: update_order
+  author: Tuha
+  label:
+    en_US: Update order
+    vi_VN: Cập nhật đơn hàng
+description:
+  human:
+    en_US: Update an existing Sale Order
+    vi_VN: Cập nhật thông tin đơn hàng đã tồn tại
+  llm: Update an existing sales order. You can update customer information, products, order details, and payment information.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: API key to identify which Tuha account to interact with
+      vi_VN: Khóa API xác thực tài khoản Tuha cần tương tác
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+
+  - name: order_id
+    type: number
+    required: true
+    label:
+      en_US: Order ID
+      vi_VN: Mã đơn hàng
+    human_description:
+      en_US: ID of the order to update
+      vi_VN: Mã đơn hàng cần cập nhật
+    llm_description: The unique identifier (ID) of the order that needs to be updated. This is required to identify which order to modify.
+    form: llm
+
+  - name: username
+    type: string
+    required: true
+    label:
+      en_US: Username
+      vi_VN: Tên đăng nhập (Quản lý)
+    human_description:
+      en_US: Username of the person who updates the order
+      vi_VN: Tên tài khoản của người cập nhật đơn hàng
+    llm_description: Username of the person who is updating the order
+    form: form
+
+  - name: customer
+    type: string
+    required: false
+    label:
+      en_US: Customer
+      vi_VN: Thông tin khách hàng
+    human_description:
+      en_US: JSON string containing customer information to update
+      vi_VN: Chuỗi JSON chứa thông tin khách hàng cần cập nhật
+    llm_description: |
+      JSON string containing customer information. Example: {"mobile": "0975115468", "mobile2": "08975412569", "name": "Vân_001", "customer_group": 1, "province_id": 1, "province_name": "Đà Nẵng", "district_name": "Quận Hoàn Kiếm", "ward_name": "", "address": "432", "fb_customer_id": "2757958074259608"}. Note: mobile is required when providing customer information.
+    form: llm
+
+  - name: products
+    type: string
+    required: false
+    label:
+      en_US: Products
+      vi_VN: Danh sách sản phẩm
+    human_description:
+      en_US: JSON string containing list of products to update
+      vi_VN: Chuỗi JSON chứa danh sách sản phẩm cần cập nhật
+    llm_description: |
+      JSON string containing array of products. Example: [{"product_id": 862913, "order_product_id": 0, "quantity": 10, "weight": 1, "warehouse_id": 1, "discount_amount": 10000}]
+    form: llm
+
+  - name: order
+    type: string
+    required: false
+    label:
+      en_US: Order Details
+      vi_VN: Chi tiết đơn hàng
+    human_description:
+      en_US: JSON string containing order details to update
+      vi_VN: Chuỗi JSON chứa chi tiết đơn hàng cần cập nhật
+    llm_description: |
+      JSON string containing order details. Example: {"bundle_id": 84207, "customer_id": 0, "source_id": 0, "source_name": "", "type": 1, "user_assigned": 1004902, "assigned": "2024-07-24 17:01:44", "user_confirmed": 1004902, "confirmed": "2024-07-24 17:01:44", "upsale_from_user_id": 0, "note1": "Ghi chú chung", "note2": "Ghi chú 2", "cancel_note": "Thích thì hủy", "shipping_note": "Ghi chú giao hàng", "status_id": 7, "discount_price": 20000, "shipping_price": 20000, "other_price": 20000, "insurance_value": 20000, "fb_page_id": "", "fb_post_id": "", "del_order_product_ids": []}. Note: order_id will be automatically set from the order_id parameter.
+    form: llm
+
+  - name: payments
+    type: string
+    required: false
+    label:
+      en_US: Payments
+      vi_VN: Thông tin thanh toán
+    human_description:
+      en_US: JSON string containing payment information to update
+      vi_VN: Chuỗi JSON chứa thông tin thanh toán cần cập nhật
+    llm_description: |
+      JSON string containing array of payments. Example: [{"pay_id": 0, "pay_type": 1, "pay_note": "Chuyển khoản rùi nhá", "pay_amount": 0}]
+    form: llm
+

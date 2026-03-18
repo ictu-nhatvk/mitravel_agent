@@ -1,0 +1,120 @@
+identity:
+  name: create_order_from_lp
+  author: Tuha
+  label:
+    en_US: Create order from landing page
+    vi_VN: Tạo đơn hàng từ Landing Page
+description:
+  human:
+    en_US: Use parameter provider to create order for user
+    vi_VN: Tạo đơn hàng mới từ Landing Page dựa trên thông tin được cung cấp
+  llm: Use parameter provider to create order for user
+
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: API key to identify which Tuha account to interact with
+      vi_VN: Khóa API xác thực tài khoản Tuha cần tương tác
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+
+  - name: user_created
+    type: string
+    required: false
+    label:
+      en_US: User Created
+      vi_VN: ID Người tạo
+    human_description:
+      en_US: Identifier for the user who created the order
+      vi_VN: ID định danh của người thực hiện tạo đơn hàng
+    llm_description: Unique identifier for the user who initiated the order
+    form: form
+
+  - name: source_id
+    type: string
+    required: false
+    label:
+      en_US: Source ID
+      vi_VN: ID Nguồn đơn
+    human_description:
+      en_US: Identifier for the source of the order
+      vi_VN: ID nguồn gốc phát sinh đơn hàng
+    llm_description: Unique identifier for the source from which the order originated
+    form: form
+
+  - name: bundle_id
+    type: string
+    required: false
+    label:
+      en_US: Bundle ID
+      vi_VN: ID Bộ sản phẩm (Bundle)
+    human_description:
+      en_US: Identifier for the bundle associated with the order
+      vi_VN: ID của bộ sản phẩm hoặc combo liên quan đến đơn hàng
+    llm_description: Unique identifier for the bundle of products in the order
+    form: form
+
+  - name: app_id
+    type: string
+    required: false
+    label:
+      en_US: App ID
+      vi_VN: ID Ứng dụng
+    human_description:
+      en_US: Identifier for the application
+      vi_VN: ID của ứng dụng được sử dụng để tạo đơn hàng
+    llm_description: Unique identifier for the application used to create the order
+    form: form
+
+  - name: mobile
+    type: string
+    required: false
+    label:
+      en_US: Mobile
+      vi_VN: Số điện thoại
+    human_description:
+      en_US: Mobile number of the user
+      vi_VN: Số điện thoại của khách hàng
+    llm_description: Mobile phone number associated with the user or order
+    form: llm
+
+  - name: note_product
+    type: string
+    required: false
+    label:
+      en_US: Note Product
+      vi_VN: Ghi chú sản phẩm
+    human_description:
+      en_US: Notes related to the product
+      vi_VN: Các ghi chú bổ sung về sản phẩm
+    llm_description: Additional notes or comments about the product in the order
+    form: llm
+
+  - name: note_quantity
+    type: string
+    required: false
+    label:
+      en_US: Note Quantity
+      vi_VN: Ghi chú số lượng
+    human_description:
+      en_US: Notes related to the quantity of products
+      vi_VN: Các ghi chú liên quan đến số lượng sản phẩm
+    llm_description: Additional notes or comments about the quantity of products in the order
+    form: llm
+
+  - name: link
+    type: string
+    required: false
+    label:
+      en_US: Link
+      vi_VN: Đường dẫn (Link)
+    human_description:
+      en_US: Link associated with the order or product
+      vi_VN: Đường dẫn URL liên quan đến đơn hàng hoặc sản phẩm
+    llm_description: URL or link related to the order or product
+    form: llm

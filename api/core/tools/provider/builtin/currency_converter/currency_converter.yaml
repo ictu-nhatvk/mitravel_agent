@@ -1,0 +1,19 @@
+identity:
+  author: Oriagent
+  name: currency_converter
+  label:
+    en_US: Currency Converter
+    zh_Hans: 货币转换器
+    vi_VN: Chuyển đổi tiền tệ
+    ru_RU: Конвертер валют
+  description:
+    en_US: A tool for converting values between different currencies (Fiat and Crypto).
+    zh_Hans: 用于在不同货币（法定货币和加密货币）之间转换值的工具。
+    vi_VN: Công cụ chuyển đổi giá trị giữa các loại tiền tệ (Fiat và Crypto).
+    ru_RU: Инструмент для конвертации значений между различными валютами (фиатные и криптовалюты).
+  icon: icon.svg
+  guide_video_url: ''
+  tags:
+    - utilities
+    - finance
+credentials_for_provider:

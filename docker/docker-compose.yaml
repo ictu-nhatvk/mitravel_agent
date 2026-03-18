@@ -1,0 +1,217 @@
+# ============================================================
+# MITRAVEL AGENT - DOCKER COMPOSE (ALL-IN-ONE)
+# ============================================================
+#
+# Đề tài: Xây dựng AI Agent đa nhiệm - Tự động hóa lập lịch trình
+#          và tối ưu chi phí du lịch
+#
+# FILE NÀY CHỨA TẤT CẢ SERVICES CẦN THIẾT ĐỂ CHẠY HỆ THỐNG
+# Bao gồm: PostgreSQL, Redis, Weaviate, API, Worker, Beat, Sandbox
+#
+# Cách sử dụng:
+#   cd docker
+#   docker compose -f docker-compose.yaml up -d
+#
+# ============================================================
+
+services:
+
+  # =========================================================
+  # 1. DATABASE - PostgreSQL 15
+  # =========================================================
+  # Lưu trữ: Users, Apps, Conversations, Messages, Agent Thoughts
+  db:
+    image: postgres:15-alpine
+    container_name: mitravel-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mitravel2024
+      POSTGRES_DB: mitravel_db
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ./volumes/db/data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - mitravel-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =========================================================
+  # 2. REDIS - Cache & Message Queue
+  # =========================================================
+  # Dùng cho: Session cache, Celery message broker
+  redis:
+    image: redis:6-alpine
+    container_name: mitravel-redis
+    restart: always
+    command: redis-server --requirepass mitravel2024
+    volumes:
+      - ./volumes/redis/data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - mitravel-network
+
+  # =========================================================
+  # 3. WEAVIATE - Vector Database (cho RAG)
+  # =========================================================
+  # Lưu trữ vector embeddings của cẩm nang du lịch
+  # Agent sẽ tra cứu ở đây khi cần thông tin điểm đến
+  weaviate:
+    image: semitechnologies/weaviate:1.19.0
+    container_name: mitravel-weaviate
+    restart: always
+    volumes:
+      - ./volumes/weaviate:/var/lib/weaviate
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "false"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      DEFAULT_VECTORIZER_MODULE: "none"
+      CLUSTER_HOSTNAME: "node1"
+      AUTHENTICATION_APIKEY_ENABLED: "true"
+      AUTHENTICATION_APIKEY_ALLOWED_KEYS: "MiTravelWeaviateKey2024"
+      AUTHENTICATION_APIKEY_USERS: "mitravel@local"
+      AUTHORIZATION_ADMINLIST_ENABLED: "true"
+      AUTHORIZATION_ADMINLIST_USERS: "mitravel@local"
+    ports:
+      - "8080:8080"
+    networks:
+      - mitravel-network
+
+  # =========================================================
+  # 4. SANDBOX - Thực thi code an toàn
+  # =========================================================
+  sandbox:
+    image: langgenius/dify-sandbox:0.2.1
+    container_name: mitravel-sandbox
+    restart: always
+    environment:
+      API_KEY: dify-sandbox
+      GIN_MODE: "release"
+      WORKER_TIMEOUT: 15
+      ENABLE_NETWORK: "true"
+      HTTP_PROXY: "http://ssrf_proxy:3128"
+      HTTPS_PROXY: "http://ssrf_proxy:3128"
+      SANDBOX_PORT: 8194
+    volumes:
+      - ./volumes/sandbox/dependencies:/dependencies
+    networks:
+      - mitravel-network
+      - ssrf_proxy_network
+
+  # =========================================================
+  # 5. SSRF PROXY - Bảo mật mạng
+  # =========================================================
+  ssrf_proxy:
+    image: ubuntu/squid:latest
+    container_name: mitravel-ssrf-proxy
+    restart: always
+    volumes:
+      - ./volumes/ssrf_proxy/squid.conf:/etc/squid/squid.conf
+    networks:
+      - mitravel-network
+      - ssrf_proxy_network
+
+  # =========================================================
+  # 6. API SERVER - Backend Flask (PORT 5001)
+  # =========================================================
+  # Đây là "bộ não" chính: Agent Engine, Tool System, RAG Pipeline
+  # Frontend Next.js của bạn sẽ gọi vào đây qua http://localhost:5001/v1
+  api:
+    image: mitravel-api
+    build:
+      context: ../api
+      dockerfile: Dockerfile
+    container_name: mitravel-api
+    restart: always
+    env_file:
+      - ../api/.env.api
+    volumes:
+      - ./volumes/app/storage:/app/api/storage
+      - ../api:/app/api
+    ports:
+      - "5001:5001"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      weaviate:
+        condition: service_started
+    networks:
+      - mitravel-network
+      - ssrf_proxy_network
+
+  # =========================================================
+  # 7. WORKER - Celery Background Worker
+  # =========================================================
+  # Xử lý nền: indexing tài liệu, embedding vectors, v.v.
+  worker:
+    image: mitravel-api
+    container_name: mitravel-worker
+    restart: always
+    env_file:
+      - ../api/.env.worker
+    volumes:
+      - ./volumes/app/storage:/app/api/storage
+      - ../api:/app/api
+    depends_on:
+      - api
+    networks:
+      - mitravel-network
+      - ssrf_proxy_network
+
+  # =========================================================
+  # 8. BEAT - Celery Scheduler
+  # =========================================================
+  # Tác vụ định kỳ: dọn dẹp, thống kê
+  beat:
+    image: mitravel-api
+    container_name: mitravel-beat
+    restart: always
+    env_file:
+      - ../api/.env.beat
+    volumes:
+      - ./volumes/app/storage:/app/api/storage
+      - ../api:/app/api
+    depends_on:
+      - api
+    networks:
+      - mitravel-network
+      - ssrf_proxy_network
+
+  # =========================================================
+  # 9. NGINX - Reverse Proxy (Tùy chọn)
+  # =========================================================
+  # Nếu muốn truy cập qua 1 port duy nhất (port 80)
+  # Bỏ comment phần này nếu cần
+  # nginx:
+  #   image: nginx:latest
+  #   container_name: mitravel-nginx
+  #   restart: always
+  #   volumes:
+  #     - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+  #     - ./nginx/proxy.conf:/etc/nginx/proxy.conf
+  #     - ./nginx/conf.d:/etc/nginx/conf.d
+  #   depends_on:
+  #     - api
+  #   ports:
+  #     - "80:80"
+  #   networks:
+  #     - mitravel-network
+
+# =========================================================
+# NETWORKS
+# =========================================================
+networks:
+  mitravel-network:
+    driver: bridge
+  ssrf_proxy_network:
+    driver: bridge
+    internal: true

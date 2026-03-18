@@ -1,0 +1,133 @@
+identity:
+  name: create_order
+  author: Tuha
+  label:
+    en_US: Create order
+    vi_VN: Tạo đơn hàng
+description:
+  human:
+    en_US: Create a new Sale Order
+    vi_VN: Tạo đơn hàng mới
+  llm: Create a new sales order for customer.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: API key to identify which Tuha account to interact with
+      vi_VN: Khóa API xác thực tài khoản Tuha cần tương tác
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+
+  - name: username
+    type: string
+    required: true
+    label:
+      en_US: Username
+      vi_VN: Tên đăng nhập (Quản lý)
+    human_description:
+      en_US: Username of the person who creates the order
+      vi_VN: Tên tài khoản của người tạo đơn hàng
+    llm_description: Username of the person who creates the order
+    form: form
+
+  - name: user_confirmed
+    type: string
+    required: true
+    label:
+      en_US: User Confirmed ID
+      vi_VN: ID nhân viên chốt đơn
+    human_description:
+      en_US: User ID of the staff who confirmed/closed the order
+      vi_VN: ID của nhân viên chốt đơn hàng (khác với username là người tạo đơn)
+    llm_description: User ID of the staff who confirmed/closed the order. This is different from username - username is the order creator, user_confirmed is the staff who finalized the order.
+    form: form
+
+  - name: mobile
+    type: string
+    required: true
+    label:
+      en_US: Bill phone number
+      vi_VN: Số điện thoại khách
+    human_description:
+      en_US: Contact phone number on the bill
+      vi_VN: Số điện thoại liên hệ trên đơn hàng
+    llm_description: Phone number associated with the billing information
+    form: llm
+
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: Name
+      vi_VN: Tên khách hàng
+    human_description:
+      en_US: Full name of the customer
+      vi_VN: Họ và tên đầy đủ của khách hàng
+    llm_description: Full name of the person placing the order
+    form: llm
+
+  - name: city
+    type: string
+    required: true
+    label:
+      en_US: city
+      vi_VN: Tỉnh/Thành phố
+    human_description:
+      en_US: City where the order should be delivered
+      vi_VN: Tỉnh hoặc Thành phố giao hàng
+    llm_description: City for the delivery address
+    form: llm
+
+  - name: district_name
+    type: string
+    required: true
+    label:
+      en_US: district_name
+      vi_VN: Quận/Huyện
+    human_description:
+      en_US: District where the order should be delivered
+      vi_VN: Quận hoặc Huyện giao hàng
+    llm_description: District for the delivery address
+    form: llm
+
+  - name: ward_name
+    type: string
+    required: true
+    label:
+      en_US: ward_name
+      vi_VN: Phường/Xã
+    human_description:
+      en_US: Ward where the order should be delivered
+      vi_VN: Phường hoặc Xã giao hàng
+    llm_description: Ward for the delivery address
+    form: llm
+
+  - name: address
+    type: string
+    required: true
+    label:
+      en_US: address
+      vi_VN: Địa chỉ chi tiết
+    human_description:
+      en_US: Detailed address where the order should be delivered
+      vi_VN: Số nhà, tên đường chi tiết nơi giao hàng
+    llm_description: |
+      Detailed street address for the delivery. For example: "123 Main St, Apt 4B"
+    form: llm
+
+  - name: products
+    type: string
+    required: true
+    label:
+      en_US: products
+      vi_VN: Danh sách sản phẩm
+    human_description:
+      en_US: List of ordered products with product_id and quantity
+      vi_VN: Danh sách sản phẩm đặt hàng (kèm ID và số lượng)
+    llm_description: |
+      List of ordered products, each with {"product_id": string (the product ID from chat context), "quantity": integer (number of units ordered)}, e.g. [{"product_id": "12345", "quantity": 2}]
+    form: llm

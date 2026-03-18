@@ -1,0 +1,22 @@
+identity:
+  name: get_district_list_id
+  author: OriAgent
+  label:
+    en_US: Get district list id
+description:
+  human:
+    en_US: Retrieves a address code from shop ID provide with keyword search
+    vi_VN: Chuyển địa chỉ text của khách hàng thành các mã ID theo api của poscake
+  llm: |
+    trả về 1 danh sách các id của địa chỉ nhận hàng sử dụng để cho create_order có thể tham chiếu địa chỉ với danh sách và đổi địa chỉ từ text sang các id tương ứng trong danh sách
+parameters:
+  - name: province_id
+    type: string
+    required: true
+    label:
+      en_US: province id
+    human_description:
+      en_US: province_id get from tool get_province_list_id
+    llm_description: |
+      province_id của địa chỉ mà người dùng cung cấp để có thể tham chiếu tới id của district với tên ứng với địa chỉ người dùng cung cấp
+    form: llm

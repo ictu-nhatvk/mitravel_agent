@@ -1,0 +1,150 @@
+identity:
+  name: create_ticket
+  author: OriAgent
+  label:
+    en_US: Create Ticket
+description:
+  human:
+    en_US: Create Ticket
+  llm: Create Ticket
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: TourKit api-key
+    human_description:
+      en_US: Enter your TourKit api-key
+    form: llm
+
+  - name: domain_crm
+    type: string
+    required: true
+    label:
+      en_US: Domain CRM
+    human_description:
+      en_US: |
+        Enter your domain CRM, for example: namatravel.tourkit.vn
+    llm_description: |
+        Enter your domain CRM, for example: namatravel.tourkit.vn
+    form: llm
+
+  - name: tenkh
+    type: string
+    required: true
+    label:
+      en_US: Customer name
+    human_description:
+      en_US: Enter customer name
+    llm_description: Enter customer name
+    form: llm
+
+  - name: sodienthoaikh
+    type: number
+    required: true
+    label:
+      en_US: Customer phone
+    human_description:
+      en_US: Enter customer Phone number
+    llm_description: Enter customer Phone number
+    form: form
+
+  - name: emailkh
+    type: string
+    required: true
+    label:
+      en_US: Customer email
+    human_description:
+      en_US: Enter customer email
+    llm_description: Enter customer email
+    form: llm
+
+  - name: diachikh
+    type: string
+    required: true
+    label:
+      en_US: Customer address
+    human_description:
+      en_US: Enter customer address
+    llm_description: Enter customer address
+    form: llm
+
+  - name: soluong
+    type: number
+    required: true
+    label:
+      en_US: Quantity
+    human_description:
+      en_US: Enter quantity
+    llm_description: Enter quantity
+    form: form
+
+  - name: quantitychild
+    type: number
+    required: true
+    label:
+      en_US: Quantity child
+    human_description:
+      en_US: Enter quantity child
+    llm_description: Enter quantity child
+    form: form
+
+  - name: quantitybaby
+    type: number
+    required: true
+    label:
+      en_US: Quantity baby
+    human_description:
+      en_US: Enter quantity baby
+    llm_description: Enter quantity baby
+    form: form
+
+  - name: gia
+    type: number
+    required: true
+    label:
+      en_US: Price
+    human_description:
+      en_US: Enter price
+    llm_description: Enter price
+    form: form
+
+  - name: giachild
+    type: number
+    required: true
+    label:
+      en_US: Price child
+    human_description:
+      en_US: Enter price child
+    llm_description: Enter price child
+    form: form
+
+  - name: giababy
+    type: number
+    required: true
+    label:
+      en_US: Price baby
+    human_description:
+      en_US: Enter price baby
+    llm_description: Enter price baby
+    form: form
+
+  - name: tenphieu
+    type: string
+    required: true
+    label:
+      en_US: Ticket name
+    human_description:
+      en_US: Enter ticket name
+    llm_description: Enter ticket name
+    form: llm
+
+  - name: noidungphieu
+    type: string
+    required: true
+    label:
+      en_US: Messenger
+    human_description:
+      en_US: Enter messenger
+    llm_description: Enter nessenger
+    form: llm

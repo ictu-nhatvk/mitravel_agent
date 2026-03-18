@@ -1,0 +1,47 @@
+identity:
+  name: get_order_detail
+  author: ChatX
+  label:
+    en_US: Get order detail
+    vi_VN: Lấy chi tiết đơn hàng
+description:
+  human:
+    en_US: Retrieves order details from shop ID and order ID
+    vi_VN: Tra cứu thông tin chi tiết đơn hàng dựa trên Shop ID và Mã đơn hàng
+  llm: Retrieves a order detail from shop ID, order ID, apiKey. Make sure to choose every detail in response, especially 'partner' which means detail of order shipping.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: API key to identify which Poscake account to interact with
+      vi_VN: Khóa API xác thực tài khoản Poscake cần tương tác
+    llm_description: API key to identify which account to interact with
+    form: form
+
+  - name: orderId
+    type: string
+    required: true
+    label:
+      en_US: Order ID
+      vi_VN: Mã đơn hàng
+    human_description:
+      en_US: The ID of the order to search for information
+      vi_VN: Mã định danh (ID) của đơn hàng cần tra cứu
+    llm_description: Unique identifier of the order to search information
+    form: llm
+
+  - name: shopId
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID Shop
+    human_description:
+      en_US: The ID of the shop that owns the order
+      vi_VN: Mã định danh của cửa hàng (Shop ID) chứa đơn hàng
+    llm_description: Unique identifier of the shop where the order belongs
+    form: form

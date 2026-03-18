@@ -1,0 +1,14 @@
+identity:
+  author: OriAgent
+  name: sapo
+  label:
+    en_US: Sapo
+    vi_VN: Sapo
+  description:
+    en_US: 'Sapo: E-commerce and retail management platform'
+    vi_VN: 'Sapo: Nền tảng quản lý bán hàng và thương mại điện tử'
+  icon: icon.png
+  tags:
+    - productivity
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+credentials_for_provider:

@@ -1,0 +1,14 @@
+identity:
+  author: OriAgent
+  name: cloudify
+  label:
+    en_US: Cloudify.vn
+    vi_VN: Cloudify.vn
+  description:
+    en_US: 'Cloudify: Cloud ERP platform for business management'
+    vi_VN: 'Cloudify: Nền tảng Cloud ERP cho quản lý doanh nghiệp'
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - productivity
+credentials_for_provider:

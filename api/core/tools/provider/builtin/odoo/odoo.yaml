@@ -1,0 +1,18 @@
+identity:
+  author: AHT
+  name: odoo
+  label:
+    en_US: Odoo
+    zh_Hans: Odoo
+    pt_BR: Odoo
+    vi_VN: Odoo
+  description:
+    en_US: 'Odoo: An open-source ERP and CRM platform for business management.'
+    zh_Hans: 'Odoo: 开源ERP和CRM平台，用于企业管理。'
+    pt_BR: 'Odoo: Plataforma ERP e CRM de código aberto para gestão empresarial.'
+    vi_VN: 'Odoo: Nền tảng ERP và CRM mã nguồn mở cho quản lý doanh nghiệp.'
+  icon: icon.jpg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - productivity
+    - business

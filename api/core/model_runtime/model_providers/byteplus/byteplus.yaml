@@ -1,0 +1,196 @@
+provider: byteplus
+label:
+  en_US: byteplus
+description:
+  en_US: Byteplus Ark models, such as Skylark, Deepseek (API Key Version)
+  zh_Hans: Byteplus 提供的模型，例如 Skylark, Deepseek (API Key 版本)
+icon_small:
+  en_US: icon_s_en.svg
+icon_large:
+  en_US: icon_l_en.svg
+  zh_Hans: icon_l_zh.svg
+background: "#F9FAFB"
+help:
+  title:
+    en_US: Get your API Key from Byteplus Console (Neither Access Key nor Secret Access Key)
+    zh_Hans: 从Byteplus控制台获取您的 API 密钥 （非 Access Key 和 Secret Access Key）
+  url:
+    en_US: https://https://console.byteplus.com/iam/
+supported_model_types:
+  - llm
+configurate_methods:
+  - customizable-model
+model_credential_schema:
+  model:
+    label:
+      en_US: Model Name
+      zh_Hans: 模型名称
+    placeholder:
+      en_US: Enter your Model Name (you can customize the name, not Endpoint ID)
+      zh_Hans: 输入模型名称 (你可以自定义名字，非Endpoint ID）
+  credential_form_schemas:
+    - variable: api_key
+      required: true
+      label:
+        en_US: api key
+        zh_Hans: api 密钥
+      type: secret-input
+      placeholder:
+        en_US: Enter your API Key
+        zh_Hans: 输入您的 API Key
+    - variable: endpoint_url
+      required: true
+      label:
+        en_US: API Endpoint Host
+        zh_Hans: API Endpoint Host
+      type: text-input
+      default: https://ark.ap-southeast.bytepluses.com/api/v3
+      placeholder:
+        en_US: Enter your API Endpoint Host
+        zh_Hans: 输入 API Endpoint Host
+    - variable: endpoint_id
+      required: true
+      label:
+        en_US: Endpoint ID
+        zh_Hans: Endpoint ID
+      type: text-input
+      placeholder:
+        en_US: Enter your Endpoint ID
+        zh_Hans: 输入您的 Endpoint ID
+    - variable: base_model_name
+      label:
+        en_US: Base Model
+        zh_Hans: 基础模型
+      type: select
+      required: true
+      options:
+        - label:
+            en_US: seed-1-6-250615
+          value: seed-1-6-250615
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: seed-1-6-250615-nonthinking
+          value: seed-1-6-250615-nonthinking
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: seed-1-6-flash-250615
+          value: seed-1-6-flash-250615
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: seed-1-6-flash-250615-nonthinking
+          value: seed-1-6-flash-250615-nonthinking
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: skylark-pro
+          value: skylark-pro
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: skylark-lite
+          value: skylark-lite
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: deepseek-r1
+          value: deepseek-r1
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: deepseek-v3-250324
+          value: deepseek-v3-250324
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: deepseek-v3-241226
+          value: deepseek-v3-241226
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: deepseek-r1-distill-qwen-32b
+          value: deepseek-r1-distill-qwen-32b
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: kimi-k2
+          value: kimi-k2
+          show_on:
+            - variable: __model_type
+              value: llm
+
+        - label:
+            en_US: Custom
+            zh_Hans: 自定义
+          value: Custom
+
+    - variable: mode
+      required: true
+      show_on:
+        - variable: __model_type
+          value: llm
+        - variable: base_model_name
+          value: Custom
+      label:
+        zh_Hans: 模型类型
+        en_US: Completion Mode
+      type: select
+      default: chat
+      placeholder:
+        zh_Hans: 选择对话类型
+        en_US: Select Completion Mode
+      options:
+        - value: chat
+          label:
+            en_US: Chat
+            zh_Hans: 对话
+    - variable: context_size
+      required: true
+      show_on:
+        - variable: base_model_name
+          value: Custom
+      label:
+        zh_Hans: 模型上下文长度
+        en_US: Model Context Size
+      type: text-input
+      default: '4096'
+      placeholder:
+        zh_Hans: 输入您的模型上下文长度
+        en_US: Enter your Model Context Size
+    - variable: max_tokens
+      required: true
+      show_on:
+        - variable: __model_type
+          value: llm
+        - variable: base_model_name
+          value: Custom
+      label:
+        zh_Hans: 最大 token 上限
+        en_US: Upper Bound for Max Tokens
+      default: '4096'
+      type: text-input
+      placeholder:
+        zh_Hans: 输入您的模型最大 token 上限
+        en_US: Enter your model Upper Bound for Max Tokens

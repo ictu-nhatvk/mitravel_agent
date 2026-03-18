@@ -1,0 +1,149 @@
+identity:
+  name: create_order
+  author: ChatX
+  label:
+    en_US: Create order
+    vi_VN: Tạo đơn hàng
+description:
+  human:
+    en_US: Create a new order with a bill name items warehouse id shipping address shop id to user shop
+    vi_VN: Tạo đơn hàng mới với thông tin khách hàng, danh sách sản phẩm, kho hàng và địa chỉ giao hàng
+  llm: Use parameter provider to create order for user
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: Identify which poscake
+      vi_VN: Khóa API xác thực tài khoản Poscake
+    llm_description: giúp nhận diện đang tương tác với poscake nào
+    form: form
+
+  - name: bill_full_name
+    type: string
+    required: true
+    label:
+      en_US: Bill fullname
+      vi_VN: Tên khách hàng
+    human_description:
+      en_US: Person who bought item from the shop
+      vi_VN: Tên đầy đủ của người mua hàng
+    llm_description: Specify the one who buy item for order
+    form: llm
+
+  - name: bill_phone_number
+    type: string
+    required: false
+    label:
+      en_US: Bill phone number
+      vi_VN: SĐT khách hàng
+    human_description:
+      en_US: Contact phone number on the bill
+      vi_VN: Số điện thoại liên hệ trên hóa đơn
+    llm_description: Phone number associated with the billing information
+    form: llm
+
+  - name: is_free_shipping
+    type: string
+    required: false
+    label:
+      en_US: Free shipping
+      vi_VN: Miễn phí vận chuyển
+    human_description:
+      en_US: Indicates if the order qualifies for free shipping
+      vi_VN: Đánh dấu nếu đơn hàng được miễn phí ship
+    llm_description: Boolean flag to determine if shipping is free for this order
+    form: llm
+
+  - name: items
+    type: string
+    required: true
+    label:
+      en_US: Item list
+      vi_VN: Danh sách sản phẩm
+    human_description:
+      en_US: List of products in the order
+      vi_VN: Danh sách các sản phẩm khách đặt mua
+    llm_description: |
+      luôn sử dụng dữ liệu cũ từ tool lấy danh sách sản phẩm sau đó trong items sẽ là 1 object có 2 dữ liệu quantity, variation_id tại đây quantity là số lượng của người dùng, variation_id là id của sản phẩm mà người dùng chọn mua (được trả về từ tool list_product dưới trường id). 1 items đúng sẽ có dạng như sau  [{"quantity": "số lượng sản phẩm khách mua", "variation_id": "id thể hiện loại sản phẩm"}] items sẽ có dạng 1 list các tuple
+    form: llm
+
+  - name: note
+    type: string
+    required: false
+    label:
+      en_US: Note
+      vi_VN: Ghi chú
+    human_description:
+      en_US: Additional notes for the order
+      vi_VN: Ghi chú bổ sung cho đơn hàng (nội bộ)
+    llm_description: General notes or comments related to the order
+    form: llm
+
+
+  - name: warehouse_id
+    type: string
+    required: true
+    label:
+      en_US: Warehouse ID
+      vi_VN: ID Kho
+    human_description:
+      en_US: Identifier for the warehouse
+      vi_VN: Mã định danh của kho hàng xử lý đơn
+    llm_description: Unique identifier for the warehouse handling the order
+    form: form
+
+  - name: shipping_address
+    type: string
+    required: true
+    label:
+      en_US: Shipping address
+      vi_VN: Địa chỉ giao hàng
+    human_description:
+      en_US: Delivery address for the order
+      vi_VN: Thông tin chi tiết địa chỉ giao hàng (Object)
+    llm_description: |
+      Trường này định nghĩa địa chỉ giao hàng.
+      NẾU bạn có các công cụ lấy mã địa chỉ (get_province_list_id, get_district_list_id, get_commune_id_list), HÃY ƯU TIÊN sử dụng chúng tuần tự để lấy province_id, district_id, commune_id chính xác.
+      TRƯỜNG HỢP KHÔNG CÓ CÔNG CỤ HOẶC KHÔNG TÌM THẤY MÃ: Bạn được phép bỏ qua các ID này và chỉ điền đầy đủ địa chỉ dạng text vào trường `address` và `full_address`.
+      Format chuẩn: {"address": "địa chỉ dạng text", "province_id": "...", "district_id": "...", "commune_id": "...", "full_address": "địa chỉ dạng text"}
+    form: llm
+
+  - name: shipping_fee
+    type: string
+    required: false
+    label:
+      en_US: Shipping fee
+      vi_VN: Phí vận chuyển
+    human_description:
+      en_US: Cost of shipping for the order
+      vi_VN: Phí ship của đơn hàng
+    llm_description: Amount charged for delivery of the order
+    form: llm
+
+  - name: shop_id
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID Shop
+    human_description:
+      en_US: Identifier for the shop
+      vi_VN: Mã định danh của cửa hàng
+    llm_description: Unique identifier for the shop processing the order
+    form: form
+
+#   - name: total_discount
+#     type: string
+#     required: false
+#     label:
+#       en_US: Total discount
+#       vi_VN: Tổng giảm giá
+#     human_description:
+#       en_US: Total discount amount applied to the order
+#       vi_VN: Tổng số tiền chiết khấu/giảm giá cho đơn hàng
+#     llm_description: Sum of all discounts applied to the order
+#     form: llm

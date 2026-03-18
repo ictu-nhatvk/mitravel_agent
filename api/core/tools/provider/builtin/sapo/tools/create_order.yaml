@@ -1,0 +1,78 @@
+identity:
+  name: create_order
+  author: ChatX
+  label:
+    en_US: Create order
+description:
+  human:
+    en_US: Create a new order with a bill name items warehouse id shipping address shop id to user shop
+  llm: Use parameter provider to create order for user
+parameters:
+  - name: access_token
+    type: secret-input
+    required: true
+    label:
+      en_US: access token
+    human_description:
+      en_US: API access token vĩnh viễn
+    form: form
+
+  - name: store
+    type: string
+    required: true
+    label:
+      en_US: Tên
+    human_description:
+      en_US: Tên của Shop
+    llm_description: Tên của Shop
+    form: form
+
+  - name: variant_id
+    type: string
+    required: true
+    label:
+      en_US: Variant ID
+    human_description:
+      en_US: Variant ID
+    llm_description: Variant ID
+    form: llm
+
+  - name: quantity
+    type: string
+    required: true
+    label:
+      en_US: Quantity
+    human_description:
+      en_US: Quantity
+    llm_description: Quantity
+    form: llm
+
+  - name: phone
+    type: string
+    required: true
+    label:
+      en_US: Phone
+    human_description:
+      en_US: Phone
+    llm_description: Phone
+    form: llm
+
+  - name: shipping_address
+    type: string
+    required: true
+    label:
+      en_US: Shipping address
+    human_description:
+      en_US: Shipping address
+    llm_description: Shipping address
+    form: llm
+
+  - name: fullname
+    type: string
+    required: true
+    label:
+      en_US: Fullname
+    human_description:
+      en_US: Fullname
+    llm_description: Fullname
+    form: llm

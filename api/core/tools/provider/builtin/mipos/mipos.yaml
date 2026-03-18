@@ -1,0 +1,13 @@
+identity:
+  author: MiAgent
+  name: mipos
+  label:
+    en_US: MiPOS
+    vi_VN: MiPOS
+  description:
+    en_US: 'MiPOS: Product management and search software'
+    vi_VN: 'MiPOS: Phần mềm quản lý và tìm kiếm sản phẩm'
+  icon: icon.svg
+  guide_video_url: ''
+  tags:
+    - productivity

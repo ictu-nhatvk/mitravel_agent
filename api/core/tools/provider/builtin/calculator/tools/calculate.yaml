@@ -1,0 +1,26 @@
+identity:
+  name: calculate
+  author: AHT
+  label:
+    en_US: Calculate
+    zh_Hans: 计算
+    vi_VN: Tính toán
+description:
+  human:
+    en_US: A tool for evaluating mathematical expressions.
+    zh_Hans: 用于计算数学表达式的工具。
+    vi_VN: Công cụ tính toán biểu thức toán học.
+  llm: A tool for accurate mathematical calculations. Use this when you need to compute arithmetic expressions. Input is a mathematical expression string like "123 * 456" or "(100 + 50) * 0.9". IMPORTANT - For percentages (discounts, taxes), convert to decimals using multiplication. Example - "10 percent of 500" becomes "500 * 0.1", "price 500 minus 15 percent discount" becomes "500 * (1 - 0.15)". DO NOT use the percent symbol in expressions. Always use this tool for calculations instead of computing in your head.
+parameters:
+  - name: expression
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Expression
+      zh_Hans: 表达式
+      vi_VN: Biểu thức
+    human_description:
+      en_US: A mathematical expression to evaluate
+      zh_Hans: 要计算的数学表达式
+      vi_VN: Biểu thức toán học cần tính

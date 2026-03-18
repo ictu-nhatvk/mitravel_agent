@@ -1,0 +1,170 @@
+identity:
+  name: create_order
+  author: OriAgent
+  label:
+    en_US: Create order
+description:
+  human:
+    en_US: Create a new order with a bill name items warehouse id shipping address shop id to user shop
+  llm: Use parameter provider to create order for user
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+    human_description:
+      en_US: Identify which poscake
+    llm_description: giúp nhận diện đang tương tác với poscake nào
+    form: form
+
+  - name: bill_full_name
+    type: string
+    required: true
+    label:
+      en_US: Bill fullname
+    human_description:
+      en_US: Person who bought item from the shop
+    llm_description: Specify the one who buy item for order
+    form: llm
+  - name: bill_phone_number
+    type: string
+    required: false
+    label:
+      en_US: Bill phone number
+    human_description:
+      en_US: Contact phone number on the bill
+    llm_description: Phone number associated with the billing information
+    form: llm
+
+  - name: is_free_shipping
+    type: string
+    required: false
+    label:
+      en_US: Free shipping
+    human_description:
+      en_US: Indicates if the order qualifies for free shipping
+    llm_description: Boolean flag to determine if shipping is free for this order
+    form: llm
+
+  - name: items
+    type: string
+    required: true
+    label:
+      en_US: Item list
+    human_description:
+      en_US: List of products in the order
+    llm_description: |
+      luôn sử dụng dữ liệu cũ từ tool lấy danh sách sản phẩm sau đó trong items sẽ là 1 object có 3 dữ liệu product_id, quantity, variation_id tại đây product_id là id của sản phẩm người dùng mua, quantity là số lượng của người dùng, variation_id là display_id của sản phẩm mà người dùng chọn mua thường biểu thị size hoặc màu sắc của sản phẩm 1 items đúng sẽ có dạng như sau  [{"product_id": "product_id của sản phẩm","quantity": "số lượng sản phẩm khách mua", "variation_id": "id thể hiện loại sản phẩm"}] items sẽ có dạng 1 list các tuple
+    form: llm
+
+  - name: note
+    type: string
+    required: false
+    label:
+      en_US: Note
+    human_description:
+      en_US: Additional notes for the order
+    llm_description: General notes or comments related to the order
+    form: llm
+
+  - name: note_print
+    type: string
+    required: false
+    label:
+      en_US: Print note
+    human_description:
+      en_US: Notes to be printed on the bill
+    llm_description: Specific notes that should appear on the printed invoice
+    form: llm
+
+  - name: warehouse_id
+    type: string
+    required: true
+    label:
+      en_US: Warehouse ID
+    human_description:
+      en_US: Identifier for the warehouse
+    llm_description: Unique identifier for the warehouse handling the order
+    form: form
+
+  - name: shipping_address
+    type: string
+    required: true
+    label:
+      en_US: Shipping address
+    human_description:
+      en_US: Delivery address for the order
+    llm_description: |
+      trường này sẽ có 4 giá trị đó là address, province_id, district_id, commune_id trong đó address sẽ là địa chỉ đầy đủ của người dùng cung cấp gồm tỉnh/thành phố, quận/huyện, xã/phường còn province_id, district_id,commune_id sẽ là mã của các thông tin tương ứng được lấy từ công cụ get_address_code hãy sử dụng công cụ này và tham chiếu với các name tương ứng từ đó lấy ra id trong các list để có thể gán vào request 1 trường shipping_address sẽ có format như sau: shipping_address: {"address": "địa chỉ đầy đủ của khách hàng", "province_id": "mã thành phố", "district_id": "mã quận huyện", "commune_id": "mã xã phường", "full_address": "địa chỉ đầy đủ của khách hàng"}
+    form: llm
+
+  - name: shipping_fee
+    type: string
+    required: false
+    label:
+      en_US: Shipping fee
+    human_description:
+      en_US: Cost of shipping for the order
+    llm_description: Amount charged for delivery of the order
+    form: llm
+
+  - name: shop_id
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+    human_description:
+      en_US: Identifier for the shop
+    llm_description: Unique identifier for the shop processing the order
+    form: form
+
+  - name: total_discount
+    type: string
+    required: false
+    label:
+      en_US: Total discount
+    human_description:
+      en_US: Total discount amount applied to the order
+    llm_description: Sum of all discounts applied to the order
+    form: llm
+
+  - name: warehouse_info
+    type: string
+    required: false
+    label:
+      en_US: Warehouse information
+    human_description:
+      en_US: Detailed information about the warehouse
+    llm_description: Additional details about the warehouse handling the order
+    form: llm
+
+  - name: custom_id
+    type: string
+    required: false
+    label:
+      en_US: Custom ID
+    human_description:
+      en_US: Custom identifier for the order
+    llm_description: User-defined identifier for tracking or reference purposes
+    form: llm
+
+  - name: account
+    type: string
+    required: false
+    label:
+      en_US: Account
+    human_description:
+      en_US: Account number associated with the order
+    llm_description: Numerical identifier for the account handling the transaction
+    form: llm
+
+  - name: assigning_seller_id
+    type: string
+    required: false
+    label:
+      en_US: Assigning seller ID
+    human_description:
+      en_US: Identifier for the assigned seller
+    llm_description: Unique identifier for the seller assigned to handle this order
+    form: llm

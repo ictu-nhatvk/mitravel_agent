@@ -1,0 +1,11 @@
+identity:
+  name: customer_source
+  author: ChatX
+  label:
+    en_US: Get customer source
+description:
+  human:
+    en_US: Get customer source
+  llm: Sử dụng các dữ liệu để lấy danh sách về nguồn khách hàng
+parameters:
+

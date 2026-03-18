@@ -1,0 +1,72 @@
+identity:
+  name: list_order
+  author: Tuha
+  label:
+    en_US: List orders
+    vi_VN: Tra cứu đơn hàng
+description:
+  human:
+    en_US: Retrieves a list of orders by phone number, order ID, or tracking code
+    vi_VN: Tra cứu danh sách đơn hàng theo số điện thoại, mã đơn hàng hoặc mã vận đơn
+  llm: Retrieves a list of orders. Can search by customer mobile phone number, order ID, or tracking code (postal_code). IMPORTANT - You MUST provide at least one search parameter (mobile, order_id, or postal_code) to search for orders. Do not call this tool without any search criteria.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: Mã API
+    human_description:
+      en_US: API key to identify which Tuha account to interact with
+      vi_VN: Khóa API xác thực tài khoản Tuha cần tương tác
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+
+  - name: mobile
+    type: string
+    required: false
+    label:
+      en_US: Mobile
+      vi_VN: Số điện thoại khách
+    human_description:
+      en_US: Customer's mobile number to search orders
+      vi_VN: Số điện thoại của khách hàng cần tra cứu đơn hàng
+    llm_description: Customer's mobile number to search orders
+    form: llm
+
+  - name: order_id
+    type: string
+    required: false
+    label:
+      en_US: Order ID
+      vi_VN: Mã đơn hàng
+    human_description:
+      en_US: Order ID to search for specific order
+      vi_VN: Mã đơn hàng cần tra cứu
+    llm_description: Order ID to search for specific order
+    form: llm
+
+  - name: postal_code
+    type: string
+    required: false
+    label:
+      en_US: Tracking Code
+      vi_VN: Mã vận đơn
+    human_description:
+      en_US: Tracking code to search orders
+      vi_VN: Mã vận đơn để tra cứu đơn hàng
+    llm_description: Tracking code (shipping tracking number) to search orders
+    form: llm
+
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    label:
+      en_US: Limit
+      vi_VN: Giới hạn
+    human_description:
+      en_US: Maximum number of orders to return (default 10)
+      vi_VN: Số lượng đơn hàng tối đa trả về (mặc định 10)
+    llm_description: Maximum number of orders to return (default 10)
+    form: llm

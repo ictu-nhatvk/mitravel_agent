@@ -1,0 +1,39 @@
+identity:
+  name: get_order_detail
+  author: OriAgent
+  label:
+    en_US: Get order detail
+description:
+  human:
+    en_US: Retrieves a order detail from shop ID, order ID, apiKey provide
+  llm: Retrieves a order detail from shop ID, order ID, apiKey make sure to choose every detail in response name partner which mean detai of order shipping
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+    human_description:
+      en_US: Identify which poscake
+    llm_description: giúp nhận diện đang tương tác với poscake nào
+    form: form
+
+  - name: orderId
+    type: string
+    required: true
+    label:
+      en_US: Order ID
+    human_description:
+      en_US: orderId of order to search information
+    llm_description: orderId of order to search information
+    form: llm
+
+  - name: shopId
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+    human_description:
+      en_US: ShopID of order to search information
+    llm_description: ShopID of order to search information
+    form: form

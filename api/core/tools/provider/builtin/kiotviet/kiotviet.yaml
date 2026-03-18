@@ -1,0 +1,28 @@
+identity:
+  author: ChatX
+  name: kiotviet
+  label:
+    en_US: KiotViet
+    vi_VN: KiotViet
+  description:
+    en_US: 'KiotViet: Sales and retail management software'
+    vi_VN: 'KiotViet: Phần mềm quản lý bán hàng và bán lẻ'
+  icon: icon.png
+  tags:
+    - productivity
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+credentials_for_provider:
+  client_id:
+    type: secret-input
+    required: true
+    label:
+      en_US: Kiot Viet client ID
+    placeholder:
+      en_US: Enter your Kiot Viet client ID
+  client_secret:
+    type: secret-input
+    required: true
+    label:
+      en_US: Kiot Viet client secret
+    placeholder:
+      en_US: Enter your client secret

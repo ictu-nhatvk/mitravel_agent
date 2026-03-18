@@ -1,0 +1,74 @@
+identity:
+  name: get_list_product
+  author: ChatX
+  label:
+    en_US: Get list product
+    vi_VN: Lấy danh sách sản phẩm
+description:
+  human:
+    en_US: Retrieves a list product from shop ID provide with keyword search
+    vi_VN: Lấy danh sách sản phẩm từ Shop ID có hỗ trợ tìm kiếm theo từ khóa
+  llm: Retrieves a list product from shop ID provide with keyword search
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: Identify which Poscake/Pancake account to interact with
+      vi_VN: Khóa API xác thực tài khoản Poscake/Pancake cần tương tác
+    llm_description: API key to identify which Poscake account to interact with
+    form: form
+
+  - name: search
+    type: string
+    required: false
+    label:
+      en_US: Search
+      vi_VN: Tìm kiếm
+    human_description:
+      en_US: The keyword to search in list product
+      vi_VN: Từ khóa để tìm kiếm trong danh sách sản phẩm
+    llm_description: The keyword to search in list product
+    form: llm
+
+  - name: shopId
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID Cửa hàng
+    human_description:
+      en_US: The ID to know which shop need to fetch list product
+      vi_VN: Mã định danh của cửa hàng (Shop ID) cần lấy sản phẩm
+    llm_description: The ID to know which shop need to fetch list product
+    form: form
+
+  - name: view
+    type: string
+    required: false
+    default: detail
+    label:
+      en_US: View Type
+      vi_VN: Kiểu hiển thị
+    human_description:
+      en_US: Select response view type (basic or detail)
+      vi_VN: Chọn kiểu hiển thị kết quả (cơ bản hoặc chi tiết)
+    llm_description: >
+      Select response view type based on user request:
+      - 'basic': Use when user asks for price, quantity/stock, or general list. Returns: id, name, price, quantity, images, videos.
+      - 'detail': Use when user asks for description, categories, warehouses, or full details. Returns: all basic fields + description, categories, warehouses.
+      If the user does not explicitly request a specific view or if the request is general, use 'detail' to provide comprehensive information.
+      Default is 'detail'.
+    form: llm
+    options:
+      - label:
+          en_US: Basic (Compact)
+          vi_VN: Cơ bản (Rút gọn)
+        value: basic
+      - label:
+          en_US: Detail (Full)
+          vi_VN: Chi tiết (Đầy đủ)
+        value: detail

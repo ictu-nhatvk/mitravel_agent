@@ -1,0 +1,35 @@
+identity:
+  name: get_promotion_summaries
+  author: MiAgent
+  label:
+    en_US: Get Promotion Summaries
+    vi_VN: Lấy tóm tắt khuyến mãi
+description:
+  human:
+    en_US: Get summaries of running promotions
+    vi_VN: Lấy tóm tắt các khuyến mãi đang chạy
+  llm: Get summaries of running promotions. Use this tool when user wants to see what promotions are currently active.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: API Key
+    human_description:
+      en_US: MiPOS API key for authentication
+      vi_VN: API key để xác thực với MiPOS
+    llm_description: API key for MiPOS authentication
+    form: form
+
+  - name: shop_id
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID cửa hàng
+    human_description:
+      en_US: Shop ID to get promotions for
+      vi_VN: ID cửa hàng để lấy khuyến mãi
+    llm_description: Shop ID to get promotions for
+    form: form

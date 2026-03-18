@@ -1,0 +1,59 @@
+identity:
+  name: check_variant_promotion
+  author: MiAgent
+  label:
+    en_US: Check Variant Promotion
+    vi_VN: Kiểm tra khuyến mãi mẫu mã
+description:
+  human:
+    en_US: Check if a variant has any active promotions
+    vi_VN: Kiểm tra xem mẫu mã có khuyến mãi nào không
+  llm: Check active promotions for a specific variant. Use this tool when user wants to know if a product/variant is on sale or has any offers. You must provide either variantId OR sku.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: API Key
+    human_description:
+      en_US: MiPOS API key for authentication
+      vi_VN: API key để xác thực với MiPOS
+    llm_description: API key for MiPOS authentication
+    form: form
+
+  - name: shop_id
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID cửa hàng
+    human_description:
+      en_US: Shop ID
+      vi_VN: ID cửa hàng
+    llm_description: Shop ID
+    form: form
+
+  - name: variantId
+    type: string
+    required: false
+    label:
+      en_US: Variant ID
+      vi_VN: ID Mẫu mã
+    human_description:
+      en_US: ID of the variant to check
+      vi_VN: ID của mẫu mã cần kiểm tra
+    llm_description: ID of the variant to check (UUID)
+    form: llm
+
+  - name: sku
+    type: string
+    required: false
+    label:
+      en_US: SKU
+      vi_VN: SKU
+    human_description:
+      en_US: SKU to check
+      vi_VN: Mã SKU cần kiểm tra
+    llm_description: Product SKU code
+    form: llm

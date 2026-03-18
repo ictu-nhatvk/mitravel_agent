@@ -1,0 +1,14 @@
+identity:
+  author: OriAgent
+  name: tourkit
+  label:
+    en_US: TourKit
+    vi_VN: TourKit
+  description:
+    en_US: 'TourKit: Tour and travel management software'
+    vi_VN: 'TourKit: Phần mềm quản lý tour và du lịch'
+  icon: icon.png
+  tags:
+    - other
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+credentials_for_provider:

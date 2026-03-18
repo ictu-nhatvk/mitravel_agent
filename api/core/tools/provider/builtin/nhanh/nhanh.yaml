@@ -1,0 +1,14 @@
+identity:
+  author: ChatX
+  name: nhanh
+  label:
+    en_US: Nhanh.vn
+    vi_VN: Nhanh.vn
+  description:
+    en_US: 'Nhanh.vn: A sales management solution on cloud computing platform, synchronizing data with websites and shipping services.'
+    vi_VN: 'Nhanh.vn: Giải pháp quản lý bán hàng trên nền tảng điện toán đám mây, đồng bộ dữ liệu với website và dịch vụ vận chuyển.'
+  icon: icon.png
+  tags:
+    - productivity
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+credentials_for_provider:

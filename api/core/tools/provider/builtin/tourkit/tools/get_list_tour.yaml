@@ -1,0 +1,126 @@
+identity:
+  name: get_list_tour
+  author: OriAgent
+  label:
+    en_US: Get List Tour
+description:
+  human:
+    en_US: Get List Tour
+  llm: Get List Tour
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: TourKit api-key
+    human_description:
+      en_US: Enter your TourKit api-key
+    form: llm
+
+  - name: domain_crm
+    type: string
+    required: true
+    label:
+      en_US: Domain CRM
+    human_description:
+      en_US: |
+        Enter your domain CRM, for example: namatravel.tourkit.vn
+    llm_description: |
+        Enter your domain CRM, for example: namatravel.tourkit.vn
+    form: llm
+
+  - name: keyword
+    type: string
+    required: true
+    label:
+      en_US: Tour name or tour code
+    human_description:
+      en_US: Enter tour name or tour code
+    llm_description: Enter tour name or tour code
+    form: llm
+
+  - name: sortby
+    type: number
+    required: false
+    label:
+      en_US: Sort by
+    default: 1
+    min: 0
+    max: 3
+    human_description:
+      en_US: Select sort
+    llm_description: Select sort
+    form: form
+
+  - name: pageindex
+    type: number
+    required: false
+    default: 1
+    label:
+      en_US: Page Index
+    human_description:
+      en_US: Enter index of the page
+    llm_description: Enter index of the page
+    form: form
+
+  - name: pagesize
+    type: number
+    required: false
+    default: 10
+    label:
+      en_US: Page Size
+    human_description:
+      en_US: Enter number of records per page
+    llm_description: Enter number of records per page
+    form: form
+
+  - name: startdateci
+    type: string
+    required: false
+    label:
+      en_US: Check-in start date
+    human_description:
+      en_US: Check-in start date in 'YYYY/MM/DD' format.
+    llm_description: Check-in start date in 'YYYY/MM/DD' format.
+    form: llm
+
+  - name: enddateci
+    type: string
+    required: false
+    label:
+      en_US: Check-in end date
+    human_description:
+      en_US: Check-in end date in 'YYYY/MM/DD' format.
+    llm_description: Check-in end date in 'YYYY/MM/DD' format.
+    form: llm
+
+  - name: startdateco
+    type: string
+    required: false
+    label:
+      en_US: Check-out start date
+    human_description:
+      en_US: Check-out start date in 'YYYY/MM/DD' format.
+    llm_description: Check-out start date in 'YYYY/MM/DD' format.
+    form: llm
+
+  - name: enddateco
+    type: string
+    required: false
+    label:
+      en_US: Check-out end date
+    human_description:
+      en_US: Check-out end date in 'YYYY/MM/DD' format.
+    llm_description: Check-out end date in 'YYYY/MM/DD' format.
+    form: llm
+
+  - name: marketid
+    type: number
+    required: false
+    default: -1
+    label:
+      en_US: Tour market id
+    human_description:
+      en_US: Search by tour market id
+    llm_description: Search by tour market id
+    form: form

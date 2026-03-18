@@ -1,0 +1,48 @@
+identity:
+  name: get_products
+  author: ChatX
+  label:
+    en_US: List Product
+description:
+  human:
+    en_US: Lấy ra danh sách Product
+  llm: Lấy ra danh sách Product
+parameters:
+  - name: access_token
+    type: secret-input
+    required: true
+    label:
+      en_US: access token
+    human_description:
+      en_US: API access token vĩnh viễn
+    form: form
+
+  - name: app_id
+    type: string
+    required: true
+    label:
+      en_US: App ID
+    human_description:
+      en_US: ID app.
+    llm_description: ID app.
+    form: form
+
+  - name: business_id
+    type: string
+    required: true
+    label:
+      en_US: Business ID
+    human_description:
+      en_US: ID business.
+    llm_description: ID business.
+    form: form
+
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: Keyword
+    human_description:
+      en_US: Lọc theo tên Product, mã vạch, mã sản phẩm.
+    llm_description: Lọc theo tên Product, mã vạch, mã sản phẩm.
+    form: llm

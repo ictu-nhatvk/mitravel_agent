@@ -1,0 +1,132 @@
+identity:
+  name: create_order
+  author: MiAgent
+  label:
+    en_US: Create Order
+    vi_VN: Tạo đơn hàng
+description:
+  human:
+    en_US: Create a new order with product variants and shipping information
+    vi_VN: Tạo đơn hàng mới với sản phẩm và thông tin giao hàng
+  llm: Create a new order. Use this tool when user wants to place an order with products and shipping details. Requires variant IDs, quantities, and shipping information.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: API Key
+    human_description:
+      en_US: MiPOS API key for authentication
+      vi_VN: API key để xác thực với MiPOS
+    llm_description: API key for MiPOS authentication
+    form: form
+
+  - name: shop_id
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID cửa hàng
+    human_description:
+      en_US: Shop ID to create order for
+      vi_VN: ID cửa hàng để tạo đơn hàng
+    llm_description: Shop ID to create order for
+    form: form
+
+  - name: items
+    type: string
+    required: true
+    label:
+      en_US: Order Items
+      vi_VN: Danh sách sản phẩm
+    human_description:
+      en_US: JSON array of items with variantId and quantity
+      vi_VN: Mảng JSON các sản phẩm với variantId và quantity
+    llm_description: |
+      List of order items. Use the "id" field (NOT "productId") from search_variants results as variantId. Each item format: {"variantId": string, "quantity": integer}. Example: [{"variantId": "2ae97920-dd7a-4616-a77a-5b9d53f3a47e", "quantity": 2}]
+    form: llm
+
+  - name: shippingName
+    type: string
+    required: true
+    label:
+      en_US: Customer Name
+      vi_VN: Tên khách hàng
+    human_description:
+      en_US: Name of the customer
+      vi_VN: Tên khách hàng
+    llm_description: Full name of the customer placing the order
+    form: llm
+
+  - name: shippingPhone
+    type: string
+    required: false
+    label:
+      en_US: Phone Number
+      vi_VN: Số điện thoại
+    human_description:
+      en_US: Phone number of the recipient
+      vi_VN: Số điện thoại người nhận
+    llm_description: Phone number of the recipient for delivery contact
+    form: llm
+
+  - name: shippingAddress
+    type: string
+    required: false
+    label:
+      en_US: Address
+      vi_VN: Địa chỉ
+    human_description:
+      en_US: Street address for delivery
+      vi_VN: Địa chỉ giao hàng
+    llm_description: Street address for delivery (house number, street name)
+    form: llm
+
+  - name: shippingWard
+    type: string
+    required: false
+    label:
+      en_US: Ward
+      vi_VN: Phường/Xã
+    human_description:
+      en_US: Ward for delivery
+      vi_VN: Phường/Xã giao hàng
+    llm_description: Ward name for delivery address
+    form: llm
+
+  - name: shippingDistrict
+    type: string
+    required: false
+    label:
+      en_US: District
+      vi_VN: Quận/Huyện
+    human_description:
+      en_US: District for delivery
+      vi_VN: Quận/Huyện giao hàng
+    llm_description: District name for delivery address
+    form: llm
+
+  - name: shippingProvince
+    type: string
+    required: false
+    label:
+      en_US: Province/City
+      vi_VN: Tỉnh/Thành phố
+    human_description:
+      en_US: Province or city for delivery
+      vi_VN: Tỉnh/Thành phố giao hàng
+    llm_description: Province or city name for delivery address
+    form: llm
+
+  - name: note
+    type: string
+    required: false
+    label:
+      en_US: Note
+      vi_VN: Ghi chú
+    human_description:
+      en_US: Additional note for the order
+      vi_VN: Ghi chú thêm cho đơn hàng
+    llm_description: Optional note or special instructions for the order
+    form: llm

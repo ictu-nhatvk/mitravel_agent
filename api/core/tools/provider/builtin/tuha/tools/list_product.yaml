@@ -1,0 +1,64 @@
+identity:
+  name: get_list_product
+  author: Tuha
+  label:
+    en_US: Get list product
+    vi_VN: Lấy danh sách sản phẩm
+
+description:
+  human:
+    en_US: Retrieves a list product from shop ID provide with keyword search
+    vi_VN: Lấy danh sách sản phẩm theo shop ID và từ khóa tìm kiếm
+  llm: Retrieves a list product from shop ID provide with keyword search
+
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: Identify which Tuha
+      vi_VN: Xác định tài khoản Tuha cần sử dụng
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+
+  - name: keyword
+    type: string
+    required: false
+    label:
+      en_US: keyword
+      vi_VN: Từ khóa
+    human_description:
+      en_US: The keyword to search in list product
+      vi_VN: Từ khóa để tìm kiếm trong danh sách sản phẩm
+    llm_description: The keyword to search in list product
+    form: llm
+
+  - name: view
+    type: string
+    required: false
+    default: detail
+    label:
+      en_US: View Type
+      vi_VN: Kiểu hiển thị
+    human_description:
+      en_US: Select response view type (basic or detail)
+      vi_VN: Chọn kiểu hiển thị kết quả (cơ bản hoặc chi tiết)
+    llm_description: >
+      Select response view type based on user request:
+      - 'basic': Use when user asks for price, quantity/inventory, or general list. Returns: id, code, name, price, inventory, image_url.
+      - 'detail': Use when user asks for specific attributes, properties, or full details. Returns: all basic fields + color, size, properties.
+      If the user does not explicitly request a specific view or if the request is general, use 'detail' to provide comprehensive information.
+      Default is 'detail'.
+    form: llm
+    options:
+      - label:
+          en_US: Basic (Compact)
+          vi_VN: Cơ bản (Rút gọn)
+        value: basic
+      - label:
+          en_US: Detail (Full)
+          vi_VN: Chi tiết (Đầy đủ)
+        value: detail

@@ -1,0 +1,47 @@
+identity:
+  name: get_wards
+  author: Tuha
+  label:
+    en_US: Get Wards
+    vi_VN: Lấy danh sách phường/xã
+
+description:
+  human:
+    en_US: Retrieves a list of wards from Tuha API by province_id and district_id
+    vi_VN: Lấy danh sách phường/xã từ Tuha API theo province_id và district_id
+  llm: Retrieves a list of wards from Tuha API by province_id and district_id.
+
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: Identify which Tuha
+      vi_VN: Xác định tài khoản Tuha cần sử dụng
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+  - name: province_id
+    type: string
+    required: true
+    label:
+      en_US: province_id
+      vi_VN: Mã tỉnh/thành phố
+    human_description:
+      en_US: Province ID to get wards
+      vi_VN: Mã tỉnh/thành phố để lấy danh sách phường/xã
+    llm_description: Province ID to get wards
+    form: llm
+  - name: district_id
+    type: string
+    required: true
+    label:
+      en_US: district_id
+      vi_VN: Mã quận/huyện
+    human_description:
+      en_US: District ID to get wards
+      vi_VN: Mã quận/huyện để lấy danh sách phường/xã
+    llm_description: District ID to get wards
+    form: llm

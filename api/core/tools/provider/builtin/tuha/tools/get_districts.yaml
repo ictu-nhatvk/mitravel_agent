@@ -1,0 +1,36 @@
+identity:
+  name: get_districts
+  author: Tuha
+  label:
+    en_US: Get Districts
+    vi_VN: Lấy danh sách quận/huyện
+
+description:
+  human:
+    en_US: Retrieves a list of districts from Tuha API by province_id
+    vi_VN: Lấy danh sách quận/huyện từ Tuha API theo province_id
+  llm: Retrieves a list of districts from Tuha API by province_id.
+
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+      vi_VN: Mã API
+    human_description:
+      en_US: Identify which Tuha
+      vi_VN: Xác định tài khoản Tuha cần sử dụng
+    llm_description: API key to identify which Tuha account to interact with
+    form: form
+  - name: province_id
+    type: string
+    required: true
+    label:
+      en_US: province_id
+      vi_VN: Mã tỉnh/thành phố
+    human_description:
+      en_US: Province ID to get districts
+      vi_VN: Mã tỉnh/thành phố để lấy danh sách quận/huyện
+    llm_description: Province ID to get districts
+    form: llm

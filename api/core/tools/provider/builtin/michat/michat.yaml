@@ -1,0 +1,14 @@
+identity:
+  author: AHT
+  name: michat
+  label:
+    en_US: MiChat
+    vi_VN: MiChat
+  description:
+    en_US: Centralized chat management software.
+    vi_VN: Phần mềm quản lý chat tập trung.
+  icon: icon.svg
+  guide_video_url: ''
+  tags:
+    - utilities
+credentials_for_provider:

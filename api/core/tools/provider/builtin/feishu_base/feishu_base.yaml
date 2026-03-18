@@ -1,0 +1,17 @@
+identity:
+  author: ChatX
+  name: feishu_base
+  label:
+    en_US: Lark Base
+    zh_Hans: 飞书多维表格
+    vi_VN: Lark Base
+  description:
+    en_US: Lark Base - Multi-dimensional table for data management.
+    zh_Hans: 飞书多维表格
+    vi_VN: 'Lark Base: Bảng đa chiều để quản lý dữ liệu.'
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - social
+    - productivity
+credentials_for_provider:

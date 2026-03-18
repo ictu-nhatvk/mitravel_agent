@@ -1,0 +1,89 @@
+identity:
+  name: create_order
+  author: ChatX
+  label:
+    en_US: Create Order
+description:
+  human:
+    en_US: Tính năng này dùng để gửi thông tin đơn hàng từ website của bạn sang Nhanh.vn
+  llm: Tính năng này dùng để gửi thông tin đơn hàng từ website của bạn sang Nhanh.vn
+parameters:
+  - name: access_token
+    type: secret-input
+    required: true
+    label:
+      en_US: access token
+    human_description:
+      en_US: API access token vĩnh viễn
+    form: form
+
+  - name: app_id
+    type: string
+    required: true
+    label:
+      en_US: App ID
+    human_description:
+      en_US: ID app.
+    llm_description: ID app.
+    form: form
+
+  - name: business_id
+    type: string
+    required: true
+    label:
+      en_US: Business ID
+    human_description:
+      en_US: ID business.
+    llm_description: ID business.
+    form: form
+
+  - name: customer_name
+    type: string
+    required: true
+    label:
+      en_US: Customer Name
+    human_description:
+      en_US: Enter customer name.
+    llm_description: Enter customer name.
+    form: llm
+
+  - name: customer_mobile
+    type: string
+    required: true
+    label:
+      en_US: Customer Mobile
+    human_description:
+      en_US: Mobile of the recipient. The system will use the phone number to check if the customer exists or not. If it does not exist, the system will automatically create the customer.
+    llm_description: Mobile of the recipient. The system will use the phone number to check if the customer exists or not. If it does not exist, the system will automatically create the customer.
+    form: llm
+
+  - name: customer_address
+    type: string
+    required: false
+    label:
+      en_US: Customer address
+    human_description:
+      en_US: Enter full customer address.
+    llm_description: Enter full customer address.
+    form: llm
+
+  - name: product_list
+    type: string
+    required: false
+    label:
+      en_US: Product list
+    human_description:
+      en_US: List of products in the order
+    llm_description: |
+      luôn sử dụng dữ liệu cũ từ tool lấy danh sách sản phẩm sau đó trong productList sẽ là 1 object có 5 dữ liệu id, idNhanh, quantity, name, price tại đây idNhanh là id sản phẩm, idNhanh là id sản phẩm bên Nhanh.vn, quantity là số lượng đặt hàng, name là tên của sản phẩm, price là giá của sản phẩm, 1 productList đúng sẽ có dạng như sau  [{"id": "product_id của sản phẩm", "idNhanh": "id_nhanh là id sản phẩm bên Nhanh.vn","quantity": "số lượng sản phẩm khách mua", "name": "tên của sản phẩm", "price": "giá của sản phẩm"}] productList sẽ có dạng 1 list các tuple
+    form: llm
+
+  - name: shipping_fee
+    type: string
+    required: false
+    label:
+      en_US: Shipping fee
+    human_description:
+      en_US: Cost of shipping for the order
+    llm_description: Amount charged for delivery of the order
+    form: llm

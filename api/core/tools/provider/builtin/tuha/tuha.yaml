@@ -1,0 +1,17 @@
+identity:
+  author: Tuha
+  name: tuha
+  label:
+    en_US: Tuha
+    zh_Hans: Tuha
+    pt_BR: Tuha
+    vi_VN: Tuha
+  description:
+    en_US: 'Tuha: A comprehensive online business management and operations software platform.'
+    zh_Hans: 'Tuha: 一个用于组织工作和生活的视觉工具。'
+    pt_BR: 'Tuha: Uma ferramenta visual para organizar seu trabalho e vida.'
+    vi_VN: 'Tuha: Nền tảng phần mềm quản lý và vận hành kinh doanh online toàn diện.'
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - productivity

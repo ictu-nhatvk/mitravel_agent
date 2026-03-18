@@ -1,0 +1,98 @@
+identity:
+  name: search_product
+  author: AHT
+  label:
+    en_US: Search Product
+    vi_VN: Tìm kiếm sản phẩm
+
+description:
+  human:
+    en_US: Search products in Odoo by name, code or barcode
+    vi_VN: Tìm kiếm sản phẩm trong Odoo theo tên, mã hoặc barcode
+  llm: Search products in Odoo ERP system by keyword (name, code, or barcode). Returns product details including name, code, price, stock quantity, and image URL.
+
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: Odoo URL
+      vi_VN: URL Odoo
+    human_description:
+      en_US: The base URL of your Odoo instance (e.g., https://your-odoo.com)
+      vi_VN: URL cơ sở của Odoo (ví dụ https://your-odoo.com)
+    llm_description: The base URL of Odoo instance
+    form: form
+
+  - name: db
+    type: string
+    required: true
+    label:
+      en_US: Database Name
+      vi_VN: Tên Database
+    human_description:
+      en_US: The name of the Odoo database
+      vi_VN: Tên database của Odoo
+    llm_description: The Odoo database name
+    form: form
+
+  - name: uid
+    type: string
+    required: true
+    label:
+      en_US: User ID
+      vi_VN: User ID
+    human_description:
+      en_US: The numeric user ID (uid) for authentication
+      vi_VN: ID người dùng (uid) dạng số để xác thực
+    llm_description: The numeric user ID for Odoo authentication
+    form: form
+
+  - name: password
+    type: secret-input
+    required: true
+    label:
+      en_US: API Key / Password
+      vi_VN: API Key / Mật khẩu
+    human_description:
+      en_US: The API key or password for authentication
+      vi_VN: API key hoặc mật khẩu để xác thực
+    llm_description: The API key or password for Odoo authentication
+    form: form
+
+  - name: company_id
+    type: string
+    required: true
+    label:
+      en_US: Company ID
+      vi_VN: ID Công ty
+    human_description:
+      en_US: The numeric company ID to filter data
+      vi_VN: ID công ty dạng số để lọc dữ liệu
+    llm_description: The numeric company ID to filter product data
+    form: form
+
+  - name: keyword
+    type: string
+    required: false
+    label:
+      en_US: Keyword
+      vi_VN: Từ khóa
+    human_description:
+      en_US: The keyword to search in products (name, code, or barcode)
+      vi_VN: Từ khóa tìm kiếm sản phẩm (tên, mã hoặc barcode)
+    llm_description: The keyword to search in products by name, code, or barcode
+    form: llm
+
+  - name: limit
+    type: number
+    required: false
+    default: 5
+    label:
+      en_US: Limit
+      vi_VN: Giới hạn
+    human_description:
+      en_US: Maximum number of products to return (default 5)
+      vi_VN: Số lượng sản phẩm tối đa trả về (mặc định 5)
+    llm_description: Maximum number of products to return
+    form: llm

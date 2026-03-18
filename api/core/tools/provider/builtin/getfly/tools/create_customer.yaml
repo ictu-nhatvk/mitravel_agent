@@ -1,0 +1,59 @@
+identity:
+  name: create_user
+  author: ChatX
+  label:
+    en_US: Create customer
+description:
+  human:
+    en_US: create customer with name, phone, description, address to getfly
+  llm: Use the parameters provide to create getfly customer through api
+parameters:
+  - name: account_name
+    type: string
+    required: false
+    label:
+      en_US: account_name
+    human_description:
+      en_US: account_name
+    llm_description: Specify name person
+    form: llm
+
+  - name: phone_office
+    type: string
+    required: true
+    label:
+      en_US: phone_office
+    human_description:
+      en_US: phone_office
+    llm_description: Specify that person phone number
+    form: llm
+
+  - name: description
+    type: string
+    required: false
+    label:
+      en_US: Description
+    human_description:
+      en_US: Description
+    llm_description: Specify description user need
+    form: llm
+
+  - name: billing_address_street
+    type: string
+    required: false
+    label:
+      en_US: billing_address_street
+    human_description:
+      en_US: billing_address_street
+    llm_description: Specify billing_address_street person
+    form: llm
+
+  - name: account_source
+    type: string
+    required: true
+    label:
+      en_US: Account source
+    human_description:
+      en_US: List account source
+    llm_description: sẽ nhập vào là 1 mảng các số có định dạng đúng sẽ như sau [số người dùng nhập] ví dụ [20]
+    form: llm

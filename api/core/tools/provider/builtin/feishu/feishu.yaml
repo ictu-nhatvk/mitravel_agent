@@ -1,0 +1,19 @@
+identity:
+  author: ChatX
+  name: feishu
+  label:
+    en_US: Lark
+    zh_Hans: 飞书
+    pt_BR: Lark
+    vi_VN: Lark
+  description:
+    en_US: Lark group bot for messaging and collaboration.
+    zh_Hans: 飞书群机器人
+    pt_BR: Lark group bot for messaging and collaboration.
+    vi_VN: 'Lark: Bot nhóm Lark để nhắn tin và cộng tác.'
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - social
+    - productivity
+credentials_for_provider:

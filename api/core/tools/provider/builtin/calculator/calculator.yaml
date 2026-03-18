@@ -1,0 +1,16 @@
+identity:
+  author: AHT
+  name: calculator
+  label:
+    en_US: Calculator
+    zh_Hans: 计算器
+    vi_VN: Máy tính
+  description:
+    en_US: A tool for accurate mathematical calculations.
+    zh_Hans: 用于精确数学计算的工具。
+    vi_VN: Công cụ tính toán toán học chính xác.
+  icon: icon.svg
+  guide_video_url: ''
+  tags:
+    - utilities
+credentials_for_provider:

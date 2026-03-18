@@ -1,0 +1,87 @@
+identity:
+  name: search_variants
+  author: MiAgent
+  label:
+    en_US: Search Variants
+    vi_VN: Tìm kiếm biến thể sản phẩm
+description:
+  human:
+    en_US: Search product variants by keyword
+    vi_VN: Tìm kiếm biến thể sản phẩm theo từ khóa
+  llm: Search product variants by keyword. Use this tool when user wants to find product variants with specific name or keyword.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: API Key
+    human_description:
+      en_US: MiPOS API key for authentication
+      vi_VN: API key để xác thực với MiPOS
+    llm_description: API key for MiPOS authentication
+    form: form
+
+  - name: shop_id
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+      vi_VN: ID cửa hàng
+    human_description:
+      en_US: Shop ID to search variants from
+      vi_VN: ID cửa hàng để tìm kiếm biến thể
+    llm_description: Shop ID to search variants from
+    form: form
+
+  - name: min_score
+    type: string
+    required: false
+    label:
+      en_US: Min Score
+      vi_VN: Điểm tối thiểu
+    human_description:
+      en_US: Minimum matching score for search results (0.0 - 1.0, default 0.6)
+      vi_VN: Điểm khớp tối thiểu cho kết quả tìm kiếm (0.0 - 1.0, mặc định 0.6)
+    llm_description: Minimum matching score for search results
+    form: form
+    default: '0.6'
+
+  - name: q
+    type: string
+    required: true
+    label:
+      en_US: Search Query
+      vi_VN: Từ khóa tìm kiếm
+    human_description:
+      en_US: Keyword to search for product variants
+      vi_VN: Từ khóa để tìm kiếm biến thể sản phẩm
+    llm_description: The search query/keyword to find product variants. Extract keywords from user's request to search for matching variants.
+    form: llm
+
+  - name: view
+    type: string
+    required: false
+    default: detail
+    label:
+      en_US: View Type
+      vi_VN: Kiểu hiển thị
+    human_description:
+      en_US: Select response view type (basic or detail)
+      vi_VN: Chọn kiểu hiển thị kết quả (cơ bản hoặc chi tiết)
+    llm_description: >
+      Select response view type based on user request:
+      - 'basic': Use when user asks for price, sku, or general list. Returns: id, productName, sku, price, customPrice, hasCustomPrice, attributesText, variantImage, variantVideos.
+      - 'detail': Use when user asks for full details. Returns: all basic fields + productDescription, effectivePrice, totalDiscount, appliedPromotions.
+      If the user does not explicitly request a specific view or if the request is general, use 'detail' to provide comprehensive information.
+      Default is 'detail'.
+    form: llm
+    options:
+      - label:
+          en_US: Basic (Compact)
+          vi_VN: Cơ bản (Rút gọn)
+        value: basic
+      - label:
+          en_US: Detail (Full)
+          vi_VN: Chi tiết (Đầy đủ)
+        value: detail

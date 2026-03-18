@@ -1,0 +1,38 @@
+identity:
+  name: get_list_product
+  author: OriAgent
+  label:
+    en_US: Get list product
+description:
+  human:
+    en_US: Retrieves a list product from shop ID provide with keyword search
+  llm: Retrieves a list product from shop ID provide with keyword search
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: api_key
+    human_description:
+      en_US: Identify which poscake
+    llm_description: giúp nhận diện đang tương tác với poscake nào
+    form: form
+
+  - name: search
+    type: string
+    required: false
+    label:
+      en_US: Search
+    human_description:
+      en_US: The keyword to search in list product
+    llm_description: The keyword to search in list product
+    form: llm
+  - name: shopId
+    type: string
+    required: true
+    label:
+      en_US: Shop ID
+    human_description:
+      en_US: The ID to know which shop need to fetch list product
+    llm_description: The ID to know which shop need to fetch list product
+    form: form

@@ -1,0 +1,19 @@
+identity:
+  name: get_listorder
+  author: ChatX
+  label:
+    en_US: Get list order
+description:
+  human:
+    en_US: Get list order of retailer
+  llm: Use parameter provider to Get list order of retailer
+parameters:
+  - name: retailer
+    type: string
+    required: true
+    label:
+      en_US: Retailer
+    human_description:
+      en_US: Name of the retailer need to Get list order from
+    llm_description: The name of retailer user provide
+    form: llm

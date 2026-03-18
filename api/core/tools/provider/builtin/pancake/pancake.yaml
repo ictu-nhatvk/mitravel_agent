@@ -1,0 +1,17 @@
+identity:
+  author: ChatX
+  name: pancake
+  label:
+    en_US: Pancake
+    zh_Hans: Pancake
+    pt_BR: Pancake
+    vi_VN: Pancake
+  description:
+    en_US: 'Pancake: Connect all sales channels in one platform. Easily track orders, inventory, revenue and performance.'
+    zh_Hans: 'Pancake: 一个用于组织工作和生活的视觉工具。'
+    pt_BR: 'Pancake: Uma ferramenta visual para organizar seu trabalho e vida.'
+    vi_VN: 'Pancake: Kết nối mọi kênh bán hàng chỉ trong một nền tảng. Theo dõi đơn hàng, tồn kho, doanh thu và hiệu suất dễ dàng.'
+  icon: icon.svg
+  guide_video_url: 'https://www.youtube.com/embed/ocx2U5KR7lY?autoplay=2'
+  tags:
+    - productivity

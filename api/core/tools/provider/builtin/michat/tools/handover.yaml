@@ -1,0 +1,37 @@
+identity:
+  name: handover
+  author: AHT
+  label:
+    en_US: Handover
+    vi_VN: Bàn giao
+description:
+  human:
+    en_US: Handover the conversation to a human agent.
+    vi_VN: Bàn giao cuộc hội thoại cho nhân viên.
+  llm: Handover this conversation to a human agent. Use this tool immediately when the user requests human support or when you cannot fulfill the request. This action confirms notification to the handler.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: Khóa API
+    human_description:
+      en_US: API Key for MiChat authentication
+      vi_VN: Khóa API để xác thực với MiChat
+    llm_description: API Key for MiChat authentication
+    form: form
+
+  - name: conversation_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Conversation ID
+      vi_VN: ID hội thoại
+    human_description:
+      en_US: The ID of the conversation
+      vi_VN: ID của cuộc hội thoại cần cập nhật
+    llm_description: The ID of the conversation to update.
+
+

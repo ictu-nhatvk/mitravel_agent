@@ -1,0 +1,38 @@
+identity:
+  name: search_products
+  author: ChatX
+  label:
+    en_US: Search Product
+description:
+  human:
+    en_US: Lấy ra danh sách Product
+  llm: Lấy ra danh sách Product
+parameters:
+  - name: dbname
+    type: string
+    required: true
+    label:
+      en_US: DBname
+    human_description:
+      en_US: Enter your DBname.
+    form: form
+
+  - name: session_id
+    type: string
+    required: true
+    label:
+      en_US: Session ID
+    human_description:
+      en_US: Get from api authentication
+    llm_description: Get from api authentication
+    form: form
+
+  - name: ten
+    type: string
+    required: true
+    label:
+      en_US: Keyword
+    human_description:
+      en_US: Search by Product Name
+    llm_description: Search by Product Name
+    form: llm

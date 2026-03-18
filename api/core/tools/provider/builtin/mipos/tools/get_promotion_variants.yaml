@@ -1,0 +1,71 @@
+identity:
+  name: get_promotion_variants
+  author: MiAgent
+  label:
+    en_US: Get Promotion Variants
+    vi_VN: Lấy danh sách mẫu mã khuyến mãi
+description:
+  human:
+    en_US: Get list of variants for a specific promotion
+    vi_VN: Lấy danh sách các mẫu mã trong một chương trình khuyến mãi
+  llm: Get variants/products included in a promotion. Use this tool when user wants to see what items are eligible for a specific promotion.
+parameters:
+  - name: api_key
+    type: string
+    required: true
+    label:
+      en_US: API Key
+      vi_VN: API Key
+    human_description:
+      en_US: MiPOS API key for authentication
+      vi_VN: API key để xác thực với MiPOS
+    llm_description: API key for MiPOS authentication
+    form: form
+
+  - name: promotionId
+    type: string
+    required: true
+    label:
+      en_US: Promotion ID
+      vi_VN: ID Khuyến mãi
+    human_description:
+      en_US: ID of the promotion
+      vi_VN: ID của chương trình khuyến mãi
+    llm_description: ID of the promotion
+    form: llm
+
+  - name: search
+    type: string
+    required: false
+    label:
+      en_US: Search
+      vi_VN: Tìm kiếm
+    human_description:
+      en_US: Search by SKU or product name
+      vi_VN: Tìm kiếm theo SKU hoặc tên sản phẩm
+    llm_description: Keyword to search variants by SKU or name
+    form: llm
+
+  - name: page
+    type: number
+    required: false
+    label:
+      en_US: Page
+      vi_VN: Trang
+    human_description:
+      en_US: Page number
+      vi_VN: Số trang
+    llm_description: Page number for pagination (starts at 1)
+    form: llm
+
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: Limit
+      vi_VN: Giới hạn
+    human_description:
+      en_US: Items per page
+      vi_VN: Số lượng kết quả mỗi trang
+    llm_description: Number of items per page (default 10, max 50)
+    form: llm
